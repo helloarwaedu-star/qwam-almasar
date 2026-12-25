@@ -1,0 +1,721 @@
+.governancePage {
+  --governance-navy: #0f4c81;
+  --governance-deep-navy: #0a3357;
+  --governance-turquoise: #14b8a6;
+  --governance-gold: #d4af37;
+  --governance-gray: #374151;
+  --governance-off-white: #f9fafb;
+  background: var(--governance-off-white);
+  color: var(--governance-gray);
+}
+
+.governanceHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.5rem 2rem;
+  background:
+    radial-gradient(ellipse at 18% 82%, rgb(20 184 166 / 10%), transparent 34%),
+    var(--governance-deep-navy);
+  color: white;
+}
+
+.governanceHero::before,
+.governanceHero::after {
+  position: absolute;
+  z-index: 0;
+  width: 26rem;
+  height: 26rem;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.governanceHero::before {
+  inset-block-start: -16rem;
+  inset-inline-start: -8rem;
+}
+
+.governanceHero::after {
+  inset-block-end: -21rem;
+  inset-inline-end: 14%;
+  width: 36rem;
+  height: 36rem;
+}
+
+.governanceBreadcrumb,
+.governanceHeroGrid,
+.governanceHeroFoot {
+  position: relative;
+  z-index: 1;
+}
+
+.governanceBreadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  color: rgb(255 255 255 / 66%);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.governanceBreadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.governanceBreadcrumb a:hover {
+  color: white;
+}
+
+.governanceBreadcrumb a:focus-visible,
+.governanceExploreLink:focus-visible,
+.governanceContactLink:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--governance-gold);
+  outline-offset: 4px;
+}
+
+.governanceHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+  padding-block: clamp(3.75rem, 8vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+}
+
+.governanceHeroCopy {
+  max-width: 48rem;
+}
+
+.governanceEyebrow,
+.governanceSectionEyebrow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+  color: var(--governance-gold);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.governanceEyebrow > span {
+  width: 1.8rem;
+  height: 1px;
+  background: currentcolor;
+}
+
+.governanceHero h1 {
+  max-width: 12ch;
+  margin: 1.25rem 0 1.5rem;
+  color: white;
+  font-size: clamp(2.7rem, 6.3vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.governanceIntroduction {
+  max-width: 44rem;
+  margin: 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 2;
+}
+
+.governanceExploreLink {
+  display: inline-flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-block-start: 2rem;
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.governanceExploreLink svg,
+.governanceContactLink svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.governanceExploreLink:hover,
+.governanceContactLink:hover {
+  color: var(--governance-gold);
+}
+
+.governanceExploreLink:hover svg,
+.governanceContactLink:hover svg {
+  transform: translateX(-4px);
+}
+
+.governanceHeroVisualReveal {
+  min-width: 0;
+}
+
+.governanceFramework {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  aspect-ratio: 1.18;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 6%), transparent 68%);
+}
+
+.governanceFrameworkGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 10%) 1px, transparent 1px);
+  background-size: 2.75rem 2.75rem;
+  mask-image: linear-gradient(135deg, black, transparent 82%);
+}
+
+.governanceFrameworkLines {
+  position: absolute;
+  inset: 8% 2%;
+  width: 96%;
+  height: 84%;
+  overflow: visible;
+}
+
+.governanceFrameworkLines path {
+  stroke: rgb(255 255 255 / 35%);
+  stroke-width: 1.5;
+}
+
+.governanceFrameworkLines circle {
+  fill: var(--governance-deep-navy);
+  stroke: var(--governance-turquoise);
+  stroke-width: 2;
+}
+
+.governanceFrameworkLines rect {
+  fill: rgb(255 255 255 / 5%);
+  stroke: rgb(255 255 255 / 38%);
+  stroke-width: 1;
+}
+
+.governanceFrameworkSeal {
+  position: absolute;
+  inset-block-start: 16%;
+  inset-inline-start: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--governance-gold);
+  box-shadow: 0 0 1.5rem rgb(212 175 55 / 70%);
+  transform: translateX(50%);
+}
+
+.governanceFrameworkCorner {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border-block-end: 1px solid var(--governance-turquoise);
+  border-inline-start: 1px solid var(--governance-turquoise);
+}
+
+.governanceHeroFoot {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: rgb(255 255 255 / 64%);
+  font-size: 0.8125rem;
+}
+
+.governanceHeroFootRule {
+  width: min(14rem, 24vw);
+  height: 1px;
+  background: rgb(255 255 255 / 27%);
+}
+
+.governanceServices {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.governanceSectionHeading {
+  display: flex;
+  gap: 2rem;
+  align-items: end;
+  justify-content: space-between;
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+}
+
+.governanceSectionEyebrow {
+  color: var(--governance-navy);
+  font-size: 0.8125rem;
+}
+
+.governanceSectionEyebrow span {
+  color: var(--governance-turquoise);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.governanceSectionHeading h2,
+.governanceClosing h2 {
+  margin: 0.85rem 0 0;
+  color: var(--governance-deep-navy);
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.governanceSectionNote {
+  max-width: 23rem;
+  margin: 0;
+  color: #596575;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.governanceServiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.governanceServiceItem,
+.governanceServiceReveal {
+  min-width: 0;
+  height: 100%;
+}
+
+.governanceCard {
+  position: relative;
+  min-height: clamp(24rem, 34vw, 29rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: #d7dce2;
+}
+
+.governanceCardDisclosure {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.governanceCardSummary {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  overflow: hidden;
+  color: white;
+  cursor: pointer;
+  list-style: none;
+}
+
+.governanceCardSummary::-webkit-details-marker {
+  display: none;
+}
+
+.governanceCardSummary::marker {
+  content: "";
+}
+
+.governanceCardImage {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.governanceCardShade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(5 26 45 / 3%) 18%,
+    rgb(5 26 45 / 30%) 55%,
+    rgb(5 26 45 / 88%) 100%
+  );
+  transition: opacity 400ms ease;
+}
+
+.governanceCardNumber {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.25rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 62%);
+  background: rgb(10 51 87 / 58%);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.governanceCardTitle {
+  max-width: 18ch;
+  color: white;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.governanceCardPrompt {
+  position: absolute;
+  inset-block-end: 1.65rem;
+  left: 0.75rem;
+  right: auto;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 65%);
+  color: white;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.governanceCardClose {
+  display: none;
+}
+
+.governanceCardPanel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.4rem, 2.6vw, 2.2rem);
+  overflow: auto;
+  background:
+    linear-gradient(145deg, rgb(15 76 129 / 97%), rgb(10 51 87 / 98%)),
+    var(--governance-deep-navy);
+  color: white;
+  transform: translateY(101%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  overscroll-behavior: contain;
+}
+
+.governancePanelTopline {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  margin-block-end: clamp(1.25rem, 3vw, 2rem);
+  color: var(--governance-gold);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.governancePanelRule {
+  width: 4rem;
+  height: 1px;
+  background: rgb(212 175 55 / 75%);
+}
+
+.governanceCardPanel h3 {
+  max-width: 18ch;
+  margin: 0 0 1rem;
+  color: white;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.governanceCardPanel p {
+  margin: 0;
+  color: rgb(255 255 255 / 84%);
+  font-size: clamp(0.9375rem, 1.15vw, 1rem);
+  line-height: 1.9;
+}
+
+.governancePanelAccent {
+  width: 2rem;
+  height: 2px;
+  margin-block-start: 1.5rem;
+  background: var(--governance-turquoise);
+}
+
+.governanceCard:has(.governanceCardSummary:focus-visible) .governanceCardPanel,
+.governanceCardDisclosure[open] + .governanceCardPanel {
+  transform: translateY(0);
+}
+
+.governanceCardDisclosure[open] > .governanceCardSummary {
+  z-index: 3;
+  inset: auto;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 72%);
+  background: rgb(10 51 87 / 30%);
+  pointer-events: auto;
+}
+
+.governanceCardDisclosure[open] {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.governanceCardDisclosure[open] .governanceCardImage,
+.governanceCardDisclosure[open] .governanceCardShade,
+.governanceCardDisclosure[open] .governanceCardNumber,
+.governanceCardDisclosure[open] .governanceCardTitle,
+.governanceCardDisclosure[open] .governanceCardPrompt {
+  display: none;
+}
+
+.governanceCardDisclosure[open] .governanceCardClose {
+  display: block;
+  color: white;
+}
+
+.governanceCardSummary:focus-visible {
+  outline: 3px solid var(--governance-gold);
+  outline-offset: -6px;
+}
+
+.governanceCard:has(.governanceCardSummary:focus-visible) {
+  outline: 3px solid var(--governance-gold);
+  outline-offset: -6px;
+}
+
+.governanceCardDisclosure[open] > .governanceCardSummary:focus-visible {
+  outline: 2px solid var(--governance-gold);
+  outline-offset: 3px;
+}
+
+.governanceContactLink:focus-visible {
+  outline-offset: 5px;
+}
+
+.governanceClosing {
+  padding-block: 0 clamp(4.5rem, 8vw, 7rem);
+}
+
+.governanceClosingPanel {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 14rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  background: #eef3f6;
+}
+
+.governanceClosing h2 {
+  max-width: 18ch;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.governanceContactLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  border: 1px solid var(--governance-navy);
+  color: var(--governance-navy);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.governanceContactLink:hover {
+  border-color: var(--governance-deep-navy);
+  background: var(--governance-deep-navy);
+  color: white;
+}
+
+.governanceClosingMark {
+  position: absolute;
+  inset-inline-end: 26%;
+  inset-block-end: -8rem;
+  width: 16rem;
+  height: 16rem;
+  border: 1px solid rgb(15 76 129 / 12%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.governanceClosingMark::after {
+  position: absolute;
+  inset: 1.5rem;
+  border: 1px solid rgb(20 184 166 / 32%);
+  border-radius: 50%;
+  content: "";
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .governanceCard:hover .governanceCardPanel {
+    transform: translateY(0);
+  }
+
+  .governanceCard:hover .governanceCardImage {
+    transform: scale(1.045);
+  }
+
+  .governanceCard:hover .governanceCardPrompt {
+    border-color: var(--governance-gold);
+    background: var(--governance-gold);
+    color: var(--governance-deep-navy);
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .governanceCard {
+    min-height: 30rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .governanceHeroGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.8fr);
+    gap: 2rem;
+  }
+
+  .governanceServiceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .governanceCard {
+    min-height: 27rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .governanceHero {
+    padding-block-start: 1rem;
+  }
+
+  .governanceBreadcrumb ol {
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .governanceHeroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: 3.5rem 2.75rem;
+  }
+
+  .governanceHero h1 {
+    max-width: 11ch;
+    font-size: clamp(2.55rem, 12vw, 3.6rem);
+  }
+
+  .governanceIntroduction {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .governanceFramework {
+    max-width: 28rem;
+    aspect-ratio: 1.35;
+  }
+
+  .governanceHeroFoot {
+    gap: 0.75rem;
+  }
+
+  .governanceSectionHeading {
+    display: block;
+  }
+
+  .governanceSectionNote {
+    margin-block-start: 1rem;
+  }
+
+  .governanceServiceGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .governanceCard {
+    min-height: 27rem;
+  }
+
+  .governanceCardTitle,
+  .governanceCardPanel h3 {
+    font-size: 1.55rem;
+  }
+
+  .governanceCardPanel {
+    padding: 1.5rem;
+  }
+
+  .governanceCardPanel p {
+    font-size: 1rem;
+  }
+
+  .governanceClosingPanel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .governanceClosingMark {
+    inset-inline-end: -8rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .governanceHero h1 {
+    font-size: 2.45rem;
+  }
+
+  .governanceCard {
+    min-height: 25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .governanceBreadcrumb a,
+  .governanceExploreLink,
+  .governanceExploreLink svg,
+  .governanceContactLink,
+  .governanceContactLink svg,
+  .governanceCardImage,
+  .governanceCardPanel,
+  .governanceCardPrompt {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}

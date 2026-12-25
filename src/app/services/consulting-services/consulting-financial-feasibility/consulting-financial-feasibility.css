@@ -1,0 +1,1035 @@
+.financialConsultingPage {
+  --financial-navy: #0f4c81;
+  --financial-dark: #0a3357;
+  --financial-turquoise: #14b8a6;
+  --financial-gold: #d4af37;
+  --financial-gray: #374151;
+  --financial-paper: #f9fafb;
+}
+
+.financialHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.5rem 1.25rem;
+  background:
+    linear-gradient(90deg, transparent 0 58%, rgb(15 76 129 / 3%) 58% 58.08%, transparent 58.08%),
+    var(--financial-paper);
+}
+
+.financialHero::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: min(28rem, 42vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--financial-gold));
+  content: "";
+}
+
+.financialBreadcrumb {
+  position: relative;
+  z-index: 1;
+  margin-block-end: clamp(2.5rem, 6vw, 5rem);
+}
+
+.financialBreadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.financialBreadcrumb a {
+  color: var(--financial-navy);
+  font-weight: 650;
+  transition: color 180ms ease;
+}
+
+.financialBreadcrumb a:hover {
+  color: #0f766e;
+}
+
+.financialBreadcrumb a:focus-visible,
+.financialExploreLink:focus-visible,
+.financialContactLink:focus-visible {
+  outline: 2px solid var(--financial-navy);
+  outline-offset: 5px;
+}
+
+.financialHeroGrid {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.financialHeroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 48rem;
+}
+
+.financialEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-block-end: 1.2rem;
+  color: #0f766e;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.financialEyebrow span {
+  display: inline-flex;
+  min-height: 1.8rem;
+  align-items: center;
+  border-inline-end: 1px solid rgb(212 175 55 / 70%);
+  padding-inline-end: 0.8rem;
+  color: var(--financial-navy);
+  font-size: 0.8rem;
+}
+
+.financialHeroCopy h1 {
+  max-width: 13ch;
+  color: var(--financial-navy);
+  font-size: clamp(2.8rem, 6.7vw, 6.15rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.financialIntroduction {
+  max-width: 43rem;
+  margin-block-start: clamp(1.5rem, 3vw, 2.3rem);
+  border-inline-start: 2px solid var(--financial-gold);
+  padding-inline-start: clamp(1rem, 2.5vw, 1.6rem);
+  color: var(--financial-gray);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 2.05;
+}
+
+.financialExploreLink {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+  border-block-end: 1px solid rgb(15 76 129 / 28%);
+  color: var(--financial-navy);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition:
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.financialExploreLink svg,
+.financialContactLink svg {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.financialExploreLink:hover {
+  border-color: var(--financial-turquoise);
+  color: #0f766e;
+}
+
+.financialExploreLink:hover svg,
+.financialContactLink:hover svg {
+  transform: translateX(-4px);
+}
+
+.financialHeroVisualReveal {
+  min-width: 0;
+}
+
+.financialVisual {
+  --financial-drift: 0px;
+  position: relative;
+  display: grid;
+  min-height: clamp(21rem, 39vw, 33rem);
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid rgb(10 51 87 / 18%);
+  background:
+    linear-gradient(145deg, rgb(20 184 166 / 10%), transparent 48%),
+    var(--financial-dark);
+  isolation: isolate;
+}
+
+.financialVisualCaption {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 1.25rem;
+  color: rgb(255 255 255 / 54%);
+  direction: ltr;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.financialVisualFrame {
+  position: absolute;
+  inset: 1.15rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  pointer-events: none;
+}
+
+.financialVisualOrbit {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.financialVisualOrbitOuter {
+  width: 82%;
+}
+
+.financialVisualOrbitInner {
+  width: 57%;
+  border-color: rgb(212 175 55 / 26%);
+  border-style: dashed;
+}
+
+.financialVisualDrawing {
+  position: relative;
+  width: min(100%, 38rem);
+  height: auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  transform: translate3d(0, var(--financial-drift), 0);
+  animation: financialVisualEnter 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.financialVisualLedger {
+  position: absolute;
+  inset-inline-end: 2rem;
+  inset-block-end: 2rem;
+  display: flex;
+  width: min(12rem, 38%);
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  border: 1px solid rgb(255 255 255 / 15%);
+  background: rgb(10 51 87 / 78%);
+  transform: translate3d(0, calc(var(--financial-drift) * -0.5), 0);
+}
+
+.financialVisualLedger span {
+  height: 2px;
+  background: rgb(255 255 255 / 23%);
+}
+
+.financialVisualLedger span:nth-child(2n) {
+  width: 72%;
+  background: rgb(20 184 166 / 64%);
+}
+
+.financialVisualLedger span:last-child {
+  width: 48%;
+  background: rgb(212 175 55 / 72%);
+}
+
+.financialVisualSeal {
+  position: absolute;
+  inset-block-start: 18%;
+  inset-inline-end: 16%;
+  display: grid;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(212 175 55 / 65%);
+  border-radius: 50%;
+  background: var(--financial-dark);
+}
+
+.financialVisualSeal span {
+  width: 0.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--financial-gold);
+  box-shadow: 0 0 0 0 rgb(212 175 55 / 25%);
+  animation: financialSealPulse 3s ease-out infinite;
+}
+
+.financialHeroIndex {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+  border-block-start: 1px solid rgb(15 76 129 / 12%);
+  padding-block-start: 0.85rem;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.financialHeroIndex > span:first-child {
+  color: var(--financial-navy);
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.financialIndexRule {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--financial-gold);
+}
+
+.financialServices {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background:
+    linear-gradient(90deg, transparent 0 50%, rgb(15 76 129 / 3%) 50% 50.07%, transparent 50.07%),
+    #fff;
+}
+
+.financialSectionHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: end;
+  gap: 2rem;
+  margin-block-end: clamp(2rem, 4vw, 3.25rem);
+}
+
+.financialSectionKicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-block-end: 0.85rem;
+  color: #0f766e;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.financialSectionKicker span {
+  color: var(--financial-gold);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.financialSectionHeading h2,
+.financialOutputsIntro h2,
+.financialContactPanel h2 {
+  color: var(--financial-navy);
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.financialServiceList {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.financialServiceItem {
+  min-width: 0;
+}
+
+.financialItem1,
+.financialItem4 {
+  grid-column: 1 / -1;
+}
+
+.financialItem2,
+.financialItem3 {
+  grid-column: span 6;
+}
+
+.financialItem5,
+.financialItem6 {
+  grid-column: span 6;
+}
+
+.financialServiceReveal {
+  height: 100%;
+}
+
+.financialService {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  height: 100%;
+  min-height: 16rem;
+  overflow: hidden;
+  border-block-start: 1px solid rgb(15 76 129 / 23%);
+  background: #fff;
+  padding: clamp(1.3rem, 2.7vw, 2.35rem);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 300ms ease;
+}
+
+.financialServiceIndex {
+  display: grid;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(212 175 55 / 48%);
+  color: var(--financial-navy);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  transition:
+    border-color 240ms ease,
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+.financialServiceCopy h3 {
+  color: var(--financial-navy);
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+  font-weight: 750;
+  line-height: 1.65;
+}
+
+.financialServiceCopy p {
+  max-width: 65rem;
+  margin-block-start: 0.8rem;
+  color: var(--financial-gray);
+  font-size: 0.98rem;
+  line-height: 1.95;
+}
+
+.financialServiceRule {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 0;
+  height: 3px;
+  background: var(--financial-turquoise);
+  transition: width 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.financialService1 {
+  min-height: 17rem;
+  grid-template-columns: minmax(6rem, 0.28fr) minmax(0, 1fr);
+  align-items: center;
+  border-block-start-color: var(--financial-dark);
+  background:
+    linear-gradient(90deg, transparent 0 28%, rgb(255 255 255 / 12%) 28% 28.1%, transparent 28.1%),
+    var(--financial-dark);
+}
+
+.financialService1 .financialServiceIndex {
+  width: 4rem;
+  border-color: rgb(212 175 55 / 65%);
+  color: #fff;
+}
+
+.financialService1 .financialServiceCopy h3 {
+  max-width: 24ch;
+  color: #fff;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+}
+
+.financialService1 .financialServiceCopy p {
+  color: rgb(255 255 255 / 78%);
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+}
+
+.financialItem4 .financialService {
+  border-block-start: 3px solid var(--financial-turquoise);
+  background: var(--financial-paper);
+}
+
+.financialItem4 .financialServiceIndex {
+  border-color: rgb(20 184 166 / 45%);
+}
+
+.financialOutputs {
+  overflow: hidden;
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background:
+    radial-gradient(ellipse at 95% 0%, rgb(20 184 166 / 8%), transparent 30rem),
+    var(--financial-paper);
+}
+
+.financialOutputsLayout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.financialOutputsIntro {
+  position: relative;
+  align-self: stretch;
+  padding-block: 0.5rem 2rem;
+}
+
+.financialOutputsIntro h2 {
+  max-width: 10ch;
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+}
+
+.financialOutputsAccent {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: min(10rem, 60%);
+  height: 2px;
+  background: linear-gradient(90deg, var(--financial-gold), transparent);
+}
+
+.financialOutputList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.financialOutputItem {
+  min-width: 0;
+  border-block-start: 1px solid rgb(15 76 129 / 15%);
+}
+
+.financialOutputReveal {
+  display: flex;
+  min-height: 8.5rem;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.3rem 0.75rem 1.5rem 0;
+}
+
+.financialOutputIndex {
+  flex: 0 0 auto;
+  color: var(--financial-gold);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.financialOutputReveal p {
+  color: var(--financial-gray);
+  font-size: 0.96rem;
+  line-height: 1.9;
+}
+
+.financialContact {
+  padding-block: 0 clamp(4rem, 8vw, 7rem);
+}
+
+.financialContactPanel {
+  position: relative;
+  display: flex;
+  min-height: 14rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  border: 1px solid rgb(15 76 129 / 14%);
+  padding: clamp(1.5rem, 5vw, 3.75rem);
+  background:
+    linear-gradient(90deg, transparent 0 70%, rgb(15 76 129 / 3%) 70% 70.1%, transparent 70.1%),
+    #fff;
+}
+
+.financialContactPanel > div,
+.financialContactLink {
+  position: relative;
+  z-index: 1;
+}
+
+.financialContactPanel h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+}
+
+.financialContactLink {
+  display: inline-flex;
+  min-height: 3.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border: 1px solid var(--financial-dark);
+  padding-inline: 1.4rem;
+  background: var(--financial-dark);
+  color: #fff;
+  font-weight: 700;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.financialContactLink:hover {
+  transform: translateY(-2px);
+  border-color: var(--financial-navy);
+  background: var(--financial-navy);
+}
+
+.financialContactMark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 25%;
+  width: 13rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(212 175 55 / 20%);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@keyframes financialVisualEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--financial-drift) + 10px), 0) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, var(--financial-drift), 0) scale(1);
+  }
+}
+
+@keyframes financialSealPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(212 175 55 / 28%);
+  }
+
+  70% {
+    box-shadow: 0 0 0 0.65rem rgb(212 175 55 / 0%);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgb(212 175 55 / 0%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .financialHeroGrid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(25rem, 0.92fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .financialItem5,
+  .financialItem6 {
+    grid-column: span 6;
+  }
+
+  .financialOutputsLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .financialOutputsIntro h2 {
+    max-width: 16ch;
+  }
+}
+
+@media (max-width: 767px) {
+  .financialHero {
+    padding-block-start: 1.1rem;
+  }
+
+  .financialBreadcrumb {
+    margin-block-end: 2.5rem;
+  }
+
+  .financialHeroCopy h1 {
+    max-width: 14ch;
+    font-size: clamp(2.55rem, 11vw, 4.2rem);
+  }
+
+  .financialVisual {
+    min-height: 17rem;
+  }
+
+  .financialVisualDrawing {
+    width: 112%;
+    max-width: none;
+  }
+
+  .financialVisualLedger {
+    inset-inline-end: 1.5rem;
+    inset-block-end: 1.5rem;
+  }
+
+  .financialSectionHeading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .financialItem2,
+  .financialItem3,
+  .financialItem5,
+  .financialItem6 {
+    grid-column: 1 / -1;
+  }
+
+  .financialService {
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+    gap: 1rem;
+    min-height: 0;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .financialServiceIndex,
+  .financialService1 .financialServiceIndex {
+    width: 2.7rem;
+  }
+
+  .financialService1 {
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+    background: var(--financial-dark);
+  }
+
+  .financialOutputList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .financialOutputReveal {
+    min-height: 0;
+    padding-block: 1rem 1.2rem;
+  }
+
+  .financialContactPanel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .financialContactLink {
+    width: 100%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .financialService:hover {
+    transform: translateY(-3px);
+    border-block-start-color: var(--financial-turquoise);
+    background-color: #fcfdfd;
+    box-shadow: 0 16px 34px rgb(10 51 87 / 8%);
+  }
+
+  .financialService:hover .financialServiceIndex {
+    border-color: var(--financial-turquoise);
+    background: var(--financial-turquoise);
+    color: #fff;
+  }
+
+  .financialService:hover .financialServiceRule {
+    width: 100%;
+  }
+
+  .financialService1:hover {
+    background-color: var(--financial-dark);
+  }
+
+  .financialService1:hover .financialServiceIndex {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .financialVisualDrawing,
+  .financialVisualSeal span {
+    animation: none;
+  }
+
+  .financialBreadcrumb a,
+  .financialExploreLink,
+  .financialExploreLink svg,
+  .financialContactLink,
+  .financialContactLink svg,
+  .financialService,
+  .financialServiceIndex,
+  .financialServiceRule {
+    transition: none;
+  }
+
+  .financialService:hover,
+  .financialContactLink:hover {
+    transform: none;
+  }
+}
+
+.financialServiceList {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.financialServiceItem {
+  grid-column: auto;
+}
+
+.financialServiceCard {
+  position: relative;
+  height: 100%;
+  min-height: clamp(25rem, 34vw, 30rem);
+  overflow: hidden;
+  background: #d7dce2;
+  isolation: isolate;
+}
+
+.financialServiceDisclosure {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.financialServiceSummary {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.financialServiceSummary::-webkit-details-marker {
+  display: none;
+}
+
+.financialServiceSummary::marker {
+  content: "";
+}
+
+.financialServiceImage {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.financialServiceShade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(5 26 45 / 3%) 15%,
+    rgb(5 26 45 / 28%) 53%,
+    rgb(5 26 45 / 88%) 100%
+  );
+}
+
+.financialServiceCardIndex {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.25rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 62%);
+  background: rgb(10 51 87 / 58%);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.financialServiceTitle {
+  max-width: 20ch;
+  padding-left: 3.75rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 750;
+  line-height: 1.5;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgb(5 26 45 / 34%);
+}
+
+.financialServicePrompt {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  left: 1.5rem;
+  right: auto;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 68%);
+  color: #fff;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.financialServiceClose {
+  display: none;
+}
+
+.financialServicePanel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.4rem, 2.8vw, 2.25rem);
+  overflow: auto;
+  background:
+    linear-gradient(145deg, rgb(15 76 129 / 97%), rgb(10 51 87 / 98%)),
+    var(--financial-dark);
+  color: #fff;
+  transform: translateY(101%);
+  transition: transform 660ms cubic-bezier(0.22, 1, 0.36, 1);
+  overscroll-behavior: contain;
+}
+
+.financialServicePanelTopline {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  margin-block-end: clamp(1rem, 2.5vw, 1.8rem);
+  color: var(--financial-gold);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.financialServicePanelRule {
+  width: 4rem;
+  height: 1px;
+  background: rgb(212 175 55 / 75%);
+}
+
+.financialServicePanel h3 {
+  max-width: 22ch;
+  margin: 0 0 0.9rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.financialServicePanel p {
+  margin: 0;
+  color: rgb(255 255 255 / 86%);
+  font-size: clamp(0.95rem, 1.1vw, 1rem);
+  line-height: 1.9;
+}
+
+.financialServicePanelAccent {
+  width: 2rem;
+  height: 2px;
+  margin-block-start: 1.4rem;
+  background: var(--financial-turquoise);
+}
+
+.financialServiceDisclosure[open] + .financialServicePanel,
+.financialServiceCard:has(.financialServiceSummary:focus-visible)
+  .financialServicePanel {
+  transform: translateY(0);
+}
+
+.financialServiceCard:has(.financialServiceSummary:focus-visible) {
+  outline: 3px solid var(--financial-gold);
+  outline-offset: -6px;
+}
+
+.financialServiceDisclosure[open] {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.financialServiceDisclosure[open] > .financialServiceSummary {
+  z-index: 3;
+  inset: auto;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 72%);
+  background: rgb(10 51 87 / 30%);
+  pointer-events: auto;
+}
+
+.financialServiceDisclosure[open] .financialServiceImage,
+.financialServiceDisclosure[open] .financialServiceShade,
+.financialServiceDisclosure[open] .financialServiceCardIndex,
+.financialServiceDisclosure[open] .financialServiceTitle,
+.financialServiceDisclosure[open] .financialServicePrompt {
+  display: none;
+}
+
+.financialServiceDisclosure[open] .financialServiceClose {
+  display: block;
+  color: #fff;
+}
+
+.financialServiceSummary:focus-visible {
+  outline: 3px solid var(--financial-gold);
+  outline-offset: -6px;
+}
+
+.financialServiceDisclosure[open] > .financialServiceSummary:focus-visible {
+  outline: 2px solid var(--financial-gold);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .financialServiceCard:hover .financialServicePanel {
+    transform: translateY(0);
+  }
+
+  .financialServiceCard:hover .financialServiceImage {
+    transform: scale(1.035);
+  }
+
+  .financialServiceCard:hover .financialServicePrompt {
+    border-color: var(--financial-gold);
+    background: var(--financial-gold);
+    color: var(--financial-dark);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .financialServiceList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .financialServiceCard {
+    min-height: 27rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .financialServiceList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .financialServiceCard {
+    min-height: clamp(26rem, 112vw, 30rem);
+  }
+}
+
+@media (max-width: 390px) {
+  .financialServiceCard {
+    min-height: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .financialServiceImage,
+  .financialServicePanel,
+  .financialServicePrompt {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,207 @@
+.organizational-development-page .odHero {
+  background:
+    radial-gradient(
+      ellipse at 7% 84%,
+      rgb(20 184 166 / 6%),
+      transparent 24rem
+    ),
+    #f9fafb;
+}
+
+.organizational-development-page .organizationalDevelopmentVisual {
+  isolation: isolate;
+  border: 1px solid rgb(15 76 129 / 10%);
+  background:
+    radial-gradient(circle at 50% 32%, rgb(20 184 166 / 7%), transparent 42%),
+    linear-gradient(145deg, #fff, #f3f7f8);
+  box-shadow: 0 18px 44px rgb(10 51 87 / 7%);
+}
+
+.organizational-development-page .odVisualGrid {
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(15 76 129 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 76 129 / 3%) 1px, transparent 1px);
+  background-size: 2.75rem 2.75rem;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%);
+}
+
+.organizational-development-page .odVisualOrbit {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(15 76 129 / 8%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.organizational-development-page .odVisualOrbitOuter {
+  width: min(78%, 25rem);
+}
+
+.organizational-development-page .odVisualOrbitInner {
+  width: min(52%, 17rem);
+  border-color: rgb(212 175 55 / 22%);
+  border-style: dashed;
+}
+
+.organizational-development-page .odStructureDiagram {
+  z-index: 1;
+  padding: 1rem;
+  animation: odDiagramReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.organizational-development-page .odVisualAccent {
+  z-index: 2;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #14b8a6;
+  box-shadow: 0 0 0 5px rgb(20 184 166 / 12%);
+}
+
+.organizational-development-page .odVisualAccentOne {
+  inset-block-start: 19%;
+  inset-inline-start: 23%;
+}
+
+.organizational-development-page .odVisualAccentTwo {
+  inset-block-end: 20%;
+  inset-inline-end: 21%;
+  background: #d4af37;
+  box-shadow: 0 0 0 5px rgb(212 175 55 / 14%);
+}
+
+.organizational-development-page .odServiceList {
+  counter-reset: organizational-service;
+}
+
+.organizational-development-page .odServiceItem {
+  min-width: 0;
+}
+
+.organizational-development-page .odServiceItem1 {
+  grid-column: 1 / -1;
+}
+
+.organizational-development-page .odServicePanel {
+  box-shadow: 0 8px 22px rgb(10 51 87 / 4%);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 320ms ease;
+}
+
+.organizational-development-page .odServicePanel::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  content: "";
+  background: #14b8a6;
+  transform: scaleY(0.35);
+  transform-origin: top;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.organizational-development-page .odServiceNumber {
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms ease;
+}
+
+.organizational-development-page .odServiceItem:nth-child(3n) .odServiceNumber {
+  border-color: rgb(20 184 166 / 35%);
+  color: #0f766e;
+}
+
+.organizational-development-page .odServiceItem:nth-child(3n + 2) .odServiceNumber {
+  border-color: rgb(212 175 55 / 55%);
+}
+
+.organizational-development-page .odClosingStatement {
+  box-shadow: 0 12px 30px rgb(10 51 87 / 4%);
+}
+
+.organizational-development-page .odClosingAccent {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  background: #14b8a6;
+}
+
+.organizational-development-page .odClosingOrbit {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 8%;
+  width: min(16rem, 40vw);
+  aspect-ratio: 1;
+  border: 1px solid rgb(212 175 55 / 25%);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes odDiagramReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .organizational-development-page .odServiceItem2,
+  .organizational-development-page .odServiceItem5,
+  .organizational-development-page .odServiceItem7 {
+    grid-column: span 7;
+  }
+
+  .organizational-development-page .odServiceItem3,
+  .organizational-development-page .odServiceItem4,
+  .organizational-development-page .odServiceItem6 {
+    grid-column: span 5;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .organizational-development-page .odServicePanel:hover {
+    transform: translateY(-3px);
+    border-color: rgb(20 184 166 / 40%);
+    box-shadow: 0 16px 34px rgb(10 51 87 / 9%);
+  }
+
+  .organizational-development-page .odServicePanel:hover::before {
+    transform: scaleY(1);
+  }
+
+  .organizational-development-page .odServicePanel:hover .odServiceNumber {
+    transform: translateY(-2px);
+    border-color: #14b8a6;
+    background: #14b8a6;
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organizational-development-page .odStructureDiagram {
+    animation: none;
+  }
+
+  .organizational-development-page .odServicePanel,
+  .organizational-development-page .odServicePanel::before,
+  .organizational-development-page .odServiceNumber {
+    transition: none;
+  }
+
+  .organizational-development-page .odServicePanel:hover {
+    transform: none;
+  }
+}

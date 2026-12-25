@@ -3,15 +3,30 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Colors - Identity */
+  --navy: #0F4C81;
+  --turquoise: #14B8A6;
+  --turquoise-contrast: #0D786C;
+  --gold: #D4AF37;
+  --gray: #374151;
+  --white: #FFFFFF;
+  --off-white: #F9FAFB;
+  --soft-surface: #F3F4F6;
+  --dark-navy: #0A3357;
+
+  /* Semantic colors */
+  --success: #10B981;
+  --error: #EF4444;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+
+  /* Font families */
+  --font-sans-family: sans-serif;
+  --font-mono-family: "IBM Plex Mono", "Fira Code", "Consolas", "Monaco", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +34,76 @@
   }
 }
 
+/* Tailwind v4 theme */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-turquoise: var(--turquoise);
+  --color-turquoise-contrast: var(--turquoise-contrast);
+  --color-gold: var(--gold);
+  --color-gray: var(--gray);
+  --color-white: var(--white);
+  --color-off-white: var(--off-white);
+  --color-soft-surface: var(--soft-surface);
+  --color-dark-navy: var(--dark-navy);
+
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --font-sans: var(--font-sans-family);
+  --font-mono: var(--font-mono-family);
+}
+
+/* Base styles */
+html:has(.about-page) {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-family);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.about-page) {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.siteSkeleton {
+  overflow: hidden;
+  background: linear-gradient(
+    100deg,
+    rgb(15 76 129 / 6%) 20%,
+    rgb(20 184 166 / 14%) 45%,
+    rgb(15 76 129 / 6%) 70%
+  );
+  background-size: 220% 100%;
+  animation: siteSkeletonShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes siteSkeletonShimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteSkeleton {
+    animation: none;
+  }
 }

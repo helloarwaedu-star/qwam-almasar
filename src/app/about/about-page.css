@@ -1,0 +1,1155 @@
+.about-page .aboutHeroEyebrow,
+.about-page .aboutHeroHeadline,
+.about-page .aboutHeroDescription,
+.about-page .aboutHeroActions {
+  animation: aboutRiseIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-page .aboutHeroEyebrow {
+  animation-delay: 40ms;
+}
+
+.about-page .aboutHeroHeadline {
+  animation-delay: 130ms;
+}
+
+.about-page .aboutHeroDescription {
+  animation-delay: 260ms;
+}
+
+.about-page .aboutHeroActions {
+  animation-delay: 380ms;
+}
+
+.about-page .aboutHeroArt {
+  isolation: isolate;
+  animation: aboutArtReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.about-page .aboutHeroPath {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: aboutDrawPath 1.7s cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+}
+
+.about-page .aboutHeroMark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aboutMarkReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-page .aboutHeroMark:nth-of-type(5) {
+  animation-delay: 120ms;
+}
+
+.about-page .aboutHeroMark:nth-of-type(6) {
+  animation-delay: 280ms;
+}
+
+.about-page .aboutHeroOrbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aboutOrbit 12s ease-in-out infinite alternate;
+}
+
+.about-page .aboutVisionCard,
+.about-page .aboutMissionCard {
+  border: 1px solid;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 3px 8px rgb(10 51 87 / 5%),
+    0 16px 36px rgb(10 51 87 / 8%);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 420ms ease,
+    border-color 420ms ease,
+    box-shadow 360ms ease;
+}
+
+.about-page .aboutVisionCard {
+  border-color: rgb(255 255 255 / 12%);
+  background-color: #0a3357;
+  color: #fff;
+}
+
+.about-page .aboutMissionCard {
+  border-color: rgb(15 76 129 / 12%);
+  background-color: #f9fafb;
+  color: #0f4c81;
+}
+
+.about-page .aboutVisionIcon,
+.about-page .aboutMissionIcon {
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(10 51 87 / 16%);
+  transition:
+    background-color 420ms ease,
+    box-shadow 360ms ease;
+}
+
+.about-page .aboutVisionIcon {
+  background-color: #14b8a6;
+}
+
+.about-page .aboutMissionIcon {
+  background-color: #0f4c81;
+}
+
+.about-page .aboutVisionTitle {
+  color: #d4af37;
+  transition: color 420ms ease;
+}
+
+.about-page .aboutMissionTitle {
+  color: #0d786c;
+  transition: color 420ms ease;
+}
+
+.about-page .aboutVisionCopy {
+  color: rgb(255 255 255 / 88%);
+  transition: color 420ms ease;
+}
+
+.about-page .aboutMissionCopy {
+  color: #374151;
+  transition: color 420ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-page .aboutVisionCard:hover {
+    transform: translateY(-4px);
+    border-color: rgb(20 184 166 / 40%);
+    background-color: #f9fafb;
+    box-shadow:
+      0 6px 14px rgb(10 51 87 / 6%),
+      0 22px 44px rgb(10 51 87 / 12%);
+  }
+
+  .about-page .aboutVisionCard:hover .aboutVisionTitle {
+    color: #0f4c81;
+  }
+
+  .about-page .aboutVisionCard:hover .aboutVisionCopy {
+    color: #374151;
+  }
+
+  .about-page .aboutVisionCard:hover .aboutVisionIcon {
+    background-color: #0f4c81;
+  }
+
+  .about-page .aboutMissionCard:hover {
+    transform: translateY(-4px);
+    border-color: rgb(20 184 166 / 48%);
+    background-color: #0a3357;
+    box-shadow:
+      0 6px 14px rgb(10 51 87 / 10%),
+      0 22px 44px rgb(10 51 87 / 22%);
+  }
+
+  .about-page .aboutMissionCard:hover .aboutMissionTitle {
+    color: #d4af37;
+  }
+
+  .about-page .aboutMissionCard:hover .aboutMissionCopy {
+    color: rgb(255 255 255 / 88%);
+  }
+
+  .about-page .aboutMissionCard:hover .aboutMissionIcon {
+    background-color: #14b8a6;
+  }
+}
+
+.about-page .aboutInteractiveCard {
+  position: relative;
+  border: 1px solid rgb(15 76 129 / 9%);
+  border-radius: 1rem;
+  box-shadow:
+    0 2px 5px rgb(10 51 87 / 3%),
+    0 10px 24px rgb(10 51 87 / 5%);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.about-page .aboutDetailTrigger {
+  width: 100%;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.about-page .aboutInteractiveCard:not(.aboutInteractivePanel) {
+  background: #fff;
+}
+
+.about-page .aboutInteractivePanel {
+  position: relative;
+  border: 1px solid rgb(15 76 129 / 9%);
+  border-radius: 1rem;
+  box-shadow:
+    0 2px 5px rgb(10 51 87 / 3%),
+    0 10px 24px rgb(10 51 87 / 5%);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.about-page .aboutInteractivePanel {
+  overflow: hidden;
+}
+
+.about-page .aboutInteractiveCard::after,
+.about-page .aboutInteractivePanel::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 1.5rem;
+  width: 2.5rem;
+  height: 2px;
+  background: #14b8a6;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-page .aboutCardNumber {
+  transition:
+    color 240ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-page .aboutInteractiveCard:active,
+.about-page .aboutInteractivePanel:active {
+  transform: translateY(-1px);
+}
+
+.about-page .aboutInteractiveCard:active::after,
+.about-page .aboutInteractivePanel:active::after {
+  transform: scaleX(1);
+}
+
+.about-page .aboutInteractiveCard:active .aboutCardNumber,
+.about-page .aboutInteractivePanel:active .aboutCardNumber {
+  transform: translateY(-2px);
+}
+
+.about-page .aboutFounderPortrait {
+  box-shadow:
+    0 2px 6px rgb(10 51 87 / 3%),
+    0 16px 34px rgb(10 51 87 / 7%);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.about-page .aboutFounderPortrait .aboutDetailHint {
+  position: absolute;
+  z-index: 20;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  margin-top: 0;
+  width: auto;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 0.5rem;
+  background: rgb(10 51 87 / 55%);
+  padding: 0.55rem 1rem;
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.about-page .aboutPortraitOrnament {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-page .aboutExperienceBadge {
+  width: 100%;
+  border: 1px solid rgb(15 76 129 / 10%);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(10 51 87 / 5%);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.about-page .aboutExperienceBadge .aboutDetailHint {
+  width: 100%;
+  padding-block-start: 0.35rem;
+}
+
+.about-page .aboutDetailHint {
+  transition:
+    color 220ms ease,
+    gap 220ms ease;
+}
+
+.about-page .aboutDetailTrigger:hover .aboutDetailHint {
+  gap: 0.7rem;
+  color: #0f4c81;
+}
+
+.about-page .aboutDetailDialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(82dvh, 46rem);
+  margin: auto;
+  overflow: auto;
+  border: 0;
+  padding: 1.25rem;
+  background: transparent;
+  color: inherit;
+}
+
+.about-page .aboutDetailDialog::backdrop {
+  background: rgb(5 24 43 / 58%);
+  backdrop-filter: blur(3px);
+  animation: aboutBackdropIn 300ms ease both;
+}
+
+.about-page .aboutDetailSurface {
+  transform-origin: center;
+  border: 1px solid rgb(15 76 129 / 12%);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: #fff;
+  box-shadow:
+    0 8px 18px rgb(10 51 87 / 8%),
+    0 28px 68px rgb(5 24 43 / 20%);
+  animation: aboutModalFlip 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.about-page .aboutDetailClose {
+  cursor: pointer;
+}
+
+.about-page .aboutDetailClose:active {
+  transform: scale(0.96);
+}
+
+.about-page .aboutDetailClose:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 3px;
+}
+
+.about-page .aboutPrimaryButton,
+.about-page .aboutSecondaryButton {
+  box-shadow: 0 5px 14px rgb(10 51 87 / 9%);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.about-page .aboutSecondaryButton {
+  box-shadow: none;
+}
+
+.about-page .aboutButtonArrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-page .aboutFounderBioToggle {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    padding 220ms ease;
+}
+
+.about-page .aboutFounderBioToggle:active {
+  background-color: rgb(20 184 166 / 7%);
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimeline::before {
+  animation: aboutTraceTimeline 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimelineStage:nth-child(1)
+  .aboutStageMarker {
+  animation: aboutMarkerEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimelineStage:nth-child(2)
+  .aboutStageMarker {
+  animation: aboutMarkerEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimelineStage:nth-child(3)
+  .aboutStageMarker {
+  animation: aboutMarkerEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimelineStage:nth-child(4)
+  .aboutStageMarker {
+  animation: aboutMarkerEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimelineStage:nth-child(5)
+  .aboutStageMarker {
+  animation: aboutMarkerEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.about-page .aboutTimelineReveal:not([class~="opacity-0"])
+  .aboutTimelineStage:nth-child(6)
+  .aboutStageMarker {
+  animation: aboutMarkerEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+.about-page .aboutStageMarker {
+  transition:
+    color 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+
+.about-page .aboutTimelineStage {
+  min-width: 0;
+}
+
+.about-page .aboutTimelineStage:hover .aboutStageMarker,
+.about-page .aboutTimelineStage:focus-within .aboutStageMarker,
+.about-page .aboutTimelineStage:active .aboutStageMarker {
+  transform: translateY(-2px);
+  border-color: #d4af37;
+  background: #0f4c81;
+  color: #fff;
+  box-shadow: 0 5px 14px rgb(10 51 87 / 14%);
+}
+
+.about-page .aboutTimelineStage:hover .aboutCardNumber,
+.about-page .aboutTimelineStage:focus-within .aboutCardNumber {
+  color: #0f4c81;
+}
+
+.about-page .aboutInteractiveCard:focus-within,
+.about-page .aboutInteractivePanel:focus-within {
+  border-color: rgb(20 184 166 / 50%);
+  outline: 2px solid rgb(20 184 166 / 55%);
+  outline-offset: 3px;
+}
+
+.about-page .aboutPrimaryButton:active,
+.about-page .aboutSecondaryButton:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgb(10 51 87 / 10%);
+}
+
+.about-page .aboutPrimaryButton:focus-visible,
+.about-page .aboutSecondaryButton:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 3px;
+}
+
+.about-page .aboutTimeline {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-page .aboutInteractiveCard:hover,
+  .about-page .aboutInteractivePanel:hover {
+    transform: translateY(-5px);
+    border-color: rgb(20 184 166 / 36%);
+    box-shadow:
+      0 4px 9px rgb(10 51 87 / 5%),
+      0 18px 34px rgb(10 51 87 / 10%);
+  }
+
+  .about-page .aboutInteractiveCard:hover::after,
+  .about-page .aboutInteractivePanel:hover::after {
+    transform: scaleX(1);
+  }
+
+  .about-page .aboutInteractiveCard:hover .aboutCardNumber,
+  .about-page .aboutInteractivePanel:hover .aboutCardNumber {
+    transform: translateY(-2px);
+    color: #0f4c81;
+  }
+
+  .about-page .aboutFounderPortrait:hover {
+    transform: translateY(-4px);
+    border-color: rgb(20 184 166 / 40%);
+    box-shadow:
+      0 5px 12px rgb(10 51 87 / 5%),
+      0 20px 40px rgb(10 51 87 / 11%);
+  }
+
+  .about-page .aboutFounderPortrait:hover .aboutPortraitOrnament {
+    transform: scale(1.035);
+  }
+
+  .about-page .aboutExperienceBadge:hover {
+    transform: translateY(-3px);
+    border-color: rgb(20 184 166 / 36%);
+    box-shadow: 0 10px 22px rgb(10 51 87 / 9%);
+  }
+
+  .about-page .aboutPrimaryButton:hover,
+  .about-page .aboutSecondaryButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgb(10 51 87 / 15%);
+  }
+
+  .about-page .aboutSecondaryButton:hover {
+    box-shadow: 0 7px 18px rgb(10 51 87 / 8%);
+  }
+
+  .about-page .aboutPrimaryButton:hover .aboutButtonArrow,
+  .about-page .aboutSecondaryButton:hover .aboutButtonArrow {
+    transform: translateX(-3px);
+  }
+
+  .about-page .aboutDetailTrigger:hover .aboutDetailHint {
+    gap: 0.7rem;
+    color: #0f4c81;
+  }
+}
+
+@media (max-width: 639px) {
+  .about-page .aboutTimeline::before {
+    position: absolute;
+    inset-block: 1rem;
+    inset-inline-start: 2rem;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      rgb(212 175 55 / 70%),
+      rgb(15 76 129 / 16%) 85%
+    );
+    content: "";
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+}
+
+@keyframes aboutRiseIn {
+  from {
+    opacity: 1;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutArtReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutDrawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aboutMarkReveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutOrbit {
+  from {
+    transform: rotate(-2deg) translateY(0);
+  }
+
+  to {
+    transform: rotate(2deg) translateY(-5px);
+  }
+}
+
+@keyframes aboutTraceTimeline {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes aboutMarkerEnter {
+  from {
+    opacity: 0.45;
+    transform: translateY(5px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aboutModalFlip {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) scale(1.06) rotateY(-72deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: perspective(1100px) scale(0.98) rotateY(5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(1100px) scale(1) rotateY(0);
+  }
+}
+
+@keyframes aboutBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .aboutHeroEyebrow,
+  .about-page .aboutHeroHeadline,
+  .about-page .aboutHeroDescription,
+  .about-page .aboutHeroActions,
+  .about-page .aboutHeroArt,
+  .about-page .aboutHeroPath,
+  .about-page .aboutHeroMark,
+  .about-page .aboutHeroOrbit {
+    animation: none;
+  }
+
+  .about-page .aboutHeroPath {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .about-page
+    .aboutTimelineReveal:not([class~="opacity-0"])
+    .aboutTimeline::before {
+    animation: none;
+    transform: scaleY(1);
+  }
+
+  .about-page
+    .aboutTimelineReveal:not([class~="opacity-0"])
+    .aboutStageMarker {
+    animation: none;
+  }
+
+  .about-page .aboutInteractiveCard,
+  .about-page .aboutInteractivePanel,
+  .about-page .aboutCardNumber,
+  .about-page .aboutFounderPortrait,
+  .about-page .aboutPortraitOrnament,
+  .about-page .aboutExperienceBadge,
+  .about-page .aboutPrimaryButton,
+  .about-page .aboutSecondaryButton,
+  .about-page .aboutButtonArrow,
+  .about-page .aboutStageMarker,
+  .about-page .aboutFounderBioToggle,
+  .about-page .aboutDetailHint {
+    transition: none;
+  }
+
+  .about-page .aboutDetailSurface,
+  .about-page .aboutDetailDialog::backdrop {
+    animation: none;
+  }
+}
+
+.about-page .valuesCarousel {
+  min-width: 0;
+  width: 100%;
+}
+
+.about-page .valuesCarousel__viewport {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.about-page .valuesCarousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.about-page .valuesCarousel__viewport:focus-visible {
+  border-radius: 1rem;
+  outline: 3px solid #14b8a6;
+  outline-offset: 4px;
+}
+
+.about-page .valuesCarousel__track {
+  display: flex;
+  gap: 1rem;
+  direction: rtl;
+  margin: 0;
+  padding: 0.35rem 0.15rem 1rem;
+  list-style: none;
+}
+
+.about-page .valuesCarousel__slide {
+  min-width: 0;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.about-page .valuesCarousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+.about-page .valuesCarousel__arrow {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(15 76 129 / 18%);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f4c81;
+  box-shadow: 0 4px 14px rgb(10 51 87 / 7%);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.about-page .valuesCarousel__arrow:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: #14b8a6;
+  background: #f9fafb;
+  box-shadow: 0 8px 20px rgb(10 51 87 / 12%);
+}
+
+.about-page .valuesCarousel__arrow:focus-visible,
+.about-page .valuesCarousel__indicator:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 3px;
+}
+
+.about-page .valuesCarousel__arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.about-page .valuesCarousel__pagination {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.about-page .valuesCarousel__indicator {
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: rgb(15 76 129 / 30%);
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+.about-page .valuesCarousel__indicator--active {
+  width: 1.5rem;
+  background: #d4af37;
+}
+
+.about-page .valuesCarousel__status {
+  margin-block-start: 0.25rem;
+  color: #374151;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .about-page .valuesCarousel__slide {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-page .valuesCarousel__slide {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .valuesCarousel__viewport {
+    scroll-behavior: auto;
+  }
+
+  .about-page .valuesCarousel__arrow,
+  .about-page .valuesCarousel__indicator {
+    transition: none;
+  }
+}
+
+.about-page .valueAdded {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-page .valueAdded::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(15 76 129 / 4%) 1px, transparent 1px),
+    linear-gradient(rgb(15 76 129 / 4%) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  content: "";
+  mask-image: linear-gradient(to left, transparent 8%, #000 70%, transparent 100%);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.about-page .valueAdded__header {
+  position: relative;
+}
+
+.about-page .valueAdded__map {
+  min-width: 0;
+}
+
+.about-page .valueAdded__dimensions {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+}
+
+.about-page .valueAdded__dimensions::before {
+  position: absolute;
+  top: 2.1rem;
+  right: 5%;
+  left: 5%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(212 175 55 / 70%),
+    rgb(20 184 166 / 62%) 48%,
+    rgb(212 175 55 / 70%)
+  );
+  content: "";
+}
+
+.about-page .valueAdded__dimensions::after {
+  position: absolute;
+  top: calc(50% + 1rem);
+  right: 16.66%;
+  left: 16.66%;
+  height: 1px;
+  background: rgb(15 76 129 / 10%);
+  content: "";
+}
+
+.about-page .valueAdded__item {
+  min-width: 0;
+  position: relative;
+}
+
+.about-page .valueAdded__dimension {
+  position: relative;
+  min-height: 13.5rem;
+  border-inline-start: 1px solid rgb(15 76 129 / 10%);
+  padding: 4.25rem 1.25rem 0.5rem;
+  transition:
+    border-color 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-page .valueAdded__item:nth-child(2),
+.about-page .valueAdded__item:nth-child(5) {
+  padding-inline: 0.25rem;
+}
+
+.about-page .valueAdded__item:nth-child(n + 4) .valueAdded__dimension {
+  border-block-start: 1px solid rgb(15 76 129 / 8%);
+  padding-block-start: 4.75rem;
+}
+
+.about-page .valueAdded__item--edge .valueAdded__dimension {
+  border-inline-start-color: rgb(212 175 55 / 42%);
+  background: linear-gradient(135deg, rgb(212 175 55 / 5%), transparent 58%);
+}
+
+.about-page .valueAdded__item--edge:last-child .valueAdded__dimension {
+  border-inline-end: 1px solid rgb(20 184 166 / 26%);
+  border-inline-start-color: rgb(15 76 129 / 10%);
+  background: linear-gradient(225deg, rgb(20 184 166 / 7%), transparent 58%);
+}
+
+.about-page .valueAdded__marker {
+  position: absolute;
+  top: 0.75rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.about-page .valueAdded__number {
+  color: #d4af37;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 240ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-page .valueAdded__icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(15 76 129 / 14%);
+  border-radius: 50%;
+  background: #fff;
+  color: #0f4c81;
+  box-shadow:
+    0 4px 12px rgb(10 51 87 / 6%),
+    0 0 0 7px #f9fafb;
+  transition:
+    border-color 260ms ease,
+    color 260ms ease,
+    background-color 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+
+.about-page .valueAdded__copy {
+  min-width: 0;
+  max-width: 21rem;
+}
+
+.about-page .valueAdded__copy h3 {
+  max-width: 18rem;
+  color: #0f4c81;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.8;
+}
+
+.about-page .valueAdded__copy p {
+  margin-block-start: 0.55rem;
+  color: #374151;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.about-page .valueAdded__connector {
+  position: absolute;
+  top: 1.75rem;
+  left: 1.25rem;
+  width: 2.25rem;
+  height: 1px;
+  background: rgb(212 175 55 / 55%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .about-page .valueAdded__dimensions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-page .valueAdded__dimensions::before,
+  .about-page .valueAdded__dimensions::after {
+    display: none;
+  }
+
+  .about-page .valueAdded__item:nth-child(n + 3) .valueAdded__dimension {
+    border-block-start: 1px solid rgb(15 76 129 / 8%);
+  }
+
+  .about-page .valueAdded__dimension {
+    min-height: 12.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .about-page .valueAdded::before {
+    background-size: 1.75rem 1.75rem;
+  }
+
+  .about-page .valueAdded__dimensions {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .about-page .valueAdded__dimensions::before {
+    top: 1.75rem;
+    bottom: 1.75rem;
+    right: 1.75rem;
+    left: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      rgb(212 175 55 / 72%),
+      rgb(20 184 166 / 55%) 52%,
+      rgb(15 76 129 / 20%)
+    );
+  }
+
+  .about-page .valueAdded__dimensions::after {
+    display: none;
+  }
+
+  .about-page .valueAdded__item:nth-child(n + 4) .valueAdded__dimension,
+  .about-page .valueAdded__item:nth-child(n + 3) .valueAdded__dimension {
+    border-block-start: 0;
+  }
+
+  .about-page .valueAdded__dimension,
+  .about-page .valueAdded__item--edge .valueAdded__dimension,
+  .about-page .valueAdded__item--edge:last-child .valueAdded__dimension {
+    min-height: 9.75rem;
+    border-inline-end: 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid rgb(15 76 129 / 8%);
+    background: transparent;
+    padding: 1.25rem 4.75rem 1.25rem 0;
+  }
+
+  .about-page .valueAdded__item:first-child .valueAdded__dimension {
+    border-block-start: 0;
+  }
+
+  .about-page .valueAdded__marker {
+    top: 1.25rem;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    align-items: center;
+  }
+
+  .about-page .valueAdded__number {
+    position: absolute;
+    top: -0.25rem;
+    inset-inline-start: 0;
+    display: inline-flex;
+    min-width: 1.5rem;
+    height: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #f9fafb;
+    border-radius: 999px;
+    background: #d4af37;
+    color: #0a3357;
+    font-size: 0.625rem;
+    letter-spacing: 0;
+  }
+
+  .about-page .valueAdded__icon {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .about-page .valueAdded__copy {
+    padding-inline-end: 0.25rem;
+  }
+
+  .about-page .valueAdded__copy h3 {
+    max-width: none;
+  }
+
+  .about-page .valueAdded__connector {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-page .valueAdded__dimension:hover {
+    transform: translateY(-3px);
+  }
+
+  .about-page .valueAdded__dimension:hover .valueAdded__icon {
+    border-color: rgb(20 184 166 / 50%);
+    background: #0f4c81;
+    color: #fff;
+    box-shadow:
+      0 8px 18px rgb(10 51 87 / 12%),
+      0 0 0 7px #f9fafb;
+  }
+
+  .about-page .valueAdded__dimension:hover .valueAdded__number {
+    color: #0f4c81;
+    transform: translateY(-2px);
+  }
+
+  .about-page .valueAdded__dimension:hover .valueAdded__connector {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .valueAdded__dimension,
+  .about-page .valueAdded__icon,
+  .about-page .valueAdded__number,
+  .about-page .valueAdded__connector {
+    transition: none;
+  }
+
+  .about-page .valueAdded__dimension:hover {
+    transform: none;
+  }
+}

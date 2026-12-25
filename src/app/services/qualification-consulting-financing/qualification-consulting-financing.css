@@ -1,0 +1,876 @@
+.qcfPage {
+  --qcf-navy: #0f4c81;
+  --qcf-teal: #14b8a6;
+  --qcf-gold: #d4af37;
+  --qcf-ink: #12324b;
+  --qcf-muted: #4b5563;
+  --qcf-paper: #f9fafb;
+}
+
+html:has(.qcfPage) {
+  scroll-behavior: smooth;
+}
+
+.qcfPage .qcfScrollReveal {
+  transition-duration: 900ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qcfHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 86% 16%, rgb(212 175 55 / 8%), transparent 25rem),
+    linear-gradient(135deg, #f9fafb 0%, #fff 58%, #f4f8f8 100%);
+}
+
+.qcfBreadcrumb {
+  position: relative;
+  z-index: 1;
+  margin-block-end: clamp(2.5rem, 6vw, 5rem);
+}
+
+.qcfBreadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.qcfBreadcrumb a {
+  border-radius: 2px;
+  color: var(--qcf-navy);
+  font-weight: 700;
+  transition: color 180ms ease;
+}
+
+.qcfBreadcrumb a:hover {
+  color: #0f766e;
+}
+
+.qcfBreadcrumb a:focus-visible,
+.qcfCategoryNav a:focus-visible {
+  outline: 2px solid var(--qcf-navy);
+  outline-offset: 4px;
+}
+
+.qcfHeroLayout {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(24rem, 38vw, 32rem);
+  place-items: center;
+}
+
+.qcfHeroCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 60rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.qcfEyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-block-end: 1.25rem;
+  color: #0f766e;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.qcfHeroVisualReveal {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.qcfHeroCopy h1 {
+  max-width: 22ch;
+  margin-inline: auto;
+  color: var(--qcf-navy);
+  font-size: clamp(2.35rem, 5.3vw, 4.8rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.qcfIntroduction {
+  max-width: 54rem;
+  margin: 1.5rem auto 0;
+  color: var(--qcf-muted);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 2.05;
+}
+
+.qcfHeroVisual {
+  width: min(100%, 58rem);
+  min-width: 0;
+  opacity: 0.16;
+}
+
+.qcfVisualFrame {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: clamp(21rem, 35vw, 30rem);
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid rgb(15 76 129 / 5%);
+  background:
+    linear-gradient(rgb(15 76 129 / 2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 76 129 / 2%) 1px, transparent 1px),
+    radial-gradient(circle at 54% 46%, #fff 0%, #f5f8f8 68%, #edf3f4 100%);
+  background-size:
+    2.25rem 2.25rem,
+    2.25rem 2.25rem,
+    auto;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.qcfVisualFrame::before,
+.qcfVisualFrame::after {
+  position: absolute;
+  z-index: -1;
+  width: 73%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(15 76 129 / 9%);
+  border-radius: 50%;
+  content: "";
+}
+
+.qcfVisualFrame::after {
+  width: 48%;
+  border-color: rgb(20 184 166 / 17%);
+  border-style: dashed;
+}
+
+.qcfVisualOrbit {
+  position: absolute;
+  z-index: -1;
+  width: 86%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(212 175 55 / 12%);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(0.42);
+}
+
+.qcfVisualOrbitInner {
+  width: 65%;
+  border-color: rgb(20 184 166 / 13%);
+  transform: rotate(28deg) scaleY(0.42);
+}
+
+.qcfVisualDiagram {
+  width: min(100%, 34rem);
+  height: auto;
+  padding: 1rem;
+  animation: qcfDiagramEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qcfVisualSeal {
+  position: absolute;
+  inset-block-start: 17%;
+  inset-inline-end: 17%;
+  display: grid;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(212 175 55 / 45%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 8px 26px rgb(10 51 87 / 8%);
+}
+
+.qcfSealRing {
+  display: grid;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(15 76 129 / 42%);
+  border-radius: 50%;
+}
+
+.qcfSealCore {
+  width: 0.45rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--qcf-gold);
+}
+
+.qcfVisualCorner {
+  position: absolute;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-color: rgb(20 184 166 / 65%);
+  border-style: solid;
+}
+
+.qcfVisualCornerTop {
+  inset-block-start: 1.15rem;
+  inset-inline-start: 1.15rem;
+  border-width: 1px 0 0 1px;
+}
+
+.qcfVisualCornerBottom {
+  inset-block-end: 1.15rem;
+  inset-inline-end: 1.15rem;
+  border-width: 0 1px 1px 0;
+}
+
+.qcfCategoryNav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.qcfCategoryNav a {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid rgb(15 76 129 / 17%);
+  border-radius: 9999px;
+  padding: 0.75rem 1rem;
+  color: var(--qcf-ink);
+  background: linear-gradient(145deg, #fff, #f1f7f8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 4px 14px rgb(10 51 87 / 5%);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.8;
+  text-decoration: none;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+  animation: qcfPillFade 650ms ease both;
+}
+
+.qcfCategoryNav a:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.qcfCategoryNav a:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.qcfCategoryNav a:nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.qcfCategoryNav a:hover {
+  transform: translateY(-2px);
+  border-color: rgb(20 184 166 / 52%);
+  color: #fff;
+  background: linear-gradient(135deg, #0f4c81, #0a3357);
+  box-shadow: 0 10px 24px rgb(10 51 87 / 16%);
+}
+
+.qcfCategoryNav a span {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(20 184 166 / 22%);
+  border-radius: 50%;
+  color: var(--qcf-navy);
+  background: rgb(20 184 166 / 10%);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.qcfCategoryNav a:hover span {
+  border-color: rgb(255 255 255 / 40%);
+  color: #0a3357;
+  background: #14b8a6;
+}
+
+.qcfCategory {
+  position: relative;
+  padding-block: clamp(3.75rem, 8vw, 7rem);
+  scroll-margin-block-start: 2rem;
+}
+
+.qcfCategory + .qcfCategory {
+  border-block-start: 1px solid rgb(15 76 129 / 8%);
+}
+
+.qcfCategory01 {
+  background:
+    linear-gradient(90deg, transparent 0 7%, rgb(20 184 166 / 5%) 7% 7.15%, transparent 7.15%),
+    #fff;
+}
+
+.qcfCategory02 {
+  background:
+    radial-gradient(ellipse at 0% 50%, rgb(212 175 55 / 8%), transparent 38rem),
+    #f9fafb;
+}
+
+.qcfCategory03 {
+  background: #fff;
+}
+
+.qcfCategory04 {
+  background:
+    linear-gradient(135deg, rgb(15 76 129 / 3%), transparent 55%),
+    #f7f9fa;
+}
+
+.qcfCategoryHeading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  margin-block-end: clamp(2rem, 5vw, 3.75rem);
+}
+
+.qcfCategoryNumber {
+  color: var(--qcf-gold);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.qcfCategoryTitleWrap {
+  padding-block-start: 0.25rem;
+}
+
+.qcfCategoryRule {
+  display: block;
+  width: 2.75rem;
+  height: 2px;
+  margin-block-end: 1rem;
+  background: var(--qcf-teal);
+}
+
+.qcfCategoryTitle {
+  max-width: 54rem;
+  color: var(--qcf-navy);
+  font-size: clamp(1.45rem, 3.2vw, 2.55rem);
+  font-weight: 720;
+  line-height: 1.55;
+}
+
+.qcfServiceList {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qcfServiceItem {
+  min-width: 0;
+}
+
+.qcfServiceEntry {
+  position: relative;
+  display: grid;
+  height: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(15 76 129 / 10%);
+  background: rgb(255 255 255 / 88%);
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qcfServiceEntry:hover {
+  transform: translateY(-3px);
+  border-color: rgb(20 184 166 / 42%);
+  box-shadow: 0 16px 38px rgb(10 51 87 / 8%);
+}
+
+.qcfServiceIndex {
+  display: inline-grid;
+  width: 2.55rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(212 175 55 / 52%);
+  color: var(--qcf-navy);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.qcfServiceTitle {
+  color: var(--qcf-ink);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 720;
+  line-height: 1.7;
+}
+
+.qcfServiceDescription {
+  margin-block-start: 0.6rem;
+  color: var(--qcf-muted);
+  font-size: 0.975rem;
+  line-height: 2;
+}
+
+.qcfCategory01 .qcfServiceEntry {
+  border-inline-start: 3px solid rgb(20 184 166 / 60%);
+  box-shadow: 0 7px 22px rgb(10 51 87 / 3%);
+}
+
+.qcfCategory01 .qcfServiceItem:nth-child(even) .qcfServiceEntry {
+  margin-inline-start: clamp(0rem, 6vw, 4.75rem);
+}
+
+.qcfCategory02 .qcfServiceList {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.qcfCategory02 .qcfServiceEntry {
+  grid-template-columns: 1fr;
+  align-content: start;
+  min-height: 100%;
+  border-block-start: 3px solid rgb(212 175 55 / 72%);
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 98%), rgb(249 250 251 / 92%));
+  box-shadow: 0 12px 30px rgb(10 51 87 / 5%);
+}
+
+.qcfCategory02 .qcfServiceIndex {
+  border-radius: 50%;
+  border-color: rgb(212 175 55 / 50%);
+  background: #fcfbf7;
+}
+
+.qcfCategory03 .qcfServiceList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.qcfCategory03 .qcfServiceEntry {
+  border: 0;
+  border-block-end: 1px solid rgb(20 184 166 / 38%);
+  background: #f7f9fa;
+}
+
+.qcfCategory03 .qcfServiceIndex {
+  border-color: rgb(20 184 166 / 45%);
+  color: #0f766e;
+}
+
+.qcfCategory04 .qcfServiceList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.qcfCategory04 .qcfServiceEntry {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-block: clamp(1.5rem, 4vw, 2.75rem);
+  border-color: rgb(15 76 129 / 16%);
+  background: transparent;
+  box-shadow: inset 0 0 0 5px rgb(255 255 255 / 74%);
+}
+
+.qcfCategory04 .qcfServiceIndex {
+  width: 3rem;
+  border-color: rgb(15 76 129 / 20%);
+  color: #0f766e;
+}
+
+.qcfPage .qcfServiceEntry {
+  border: 1px solid rgb(15 76 129 / 12%);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fff, #f9fbfc);
+  box-shadow:
+    0 3px 8px rgb(10 51 87 / 4%),
+    0 12px 28px rgb(10 51 87 / 6%);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms ease,
+    background-color 420ms ease,
+    box-shadow 420ms ease;
+}
+
+.qcfPage .qcfServiceTitle,
+.qcfPage .qcfServiceDescription {
+  transition: color 360ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .qcfPage .qcfServiceEntry:hover {
+    transform: translateY(-4px);
+    border-color: rgb(20 184 166 / 52%);
+    background: #fff;
+    box-shadow:
+      0 7px 16px rgb(10 51 87 / 6%),
+      0 22px 42px rgb(10 51 87 / 12%);
+  }
+
+  .qcfPage .qcfServiceEntry:hover .qcfServiceIndex {
+    border-color: rgb(20 184 166 / 48%);
+    background: rgb(20 184 166 / 8%);
+  }
+
+  .qcfPage .qcfCategoryNav a:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes qcfDiagramEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  @keyframes qcfPillFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .qcfHero {
+    padding-block: 2.5rem 4.25rem;
+  }
+
+  .qcfCategoryNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .qcfServiceEntry {
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .qcfHero {
+    padding-block-end: 2.5rem;
+  }
+
+  .qcfHeroCopy h1 {
+    max-width: 22ch;
+  }
+
+  .qcfVisualFrame {
+    min-height: 17rem;
+  }
+
+  .qcfHeroLayout {
+    min-height: 25rem;
+  }
+
+  .qcfHeroVisual {
+    width: 118%;
+    opacity: 0.12;
+  }
+
+  .qcfVisualSeal {
+    inset-block-start: 13%;
+    inset-inline-end: 12%;
+    width: 3rem;
+  }
+
+  .qcfCategoryNav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .qcfCategoryNav a {
+    font-size: 0.8rem;
+  }
+
+  .qcfCategory02 .qcfServiceList,
+  .qcfCategory03 .qcfServiceList,
+  .qcfCategory04 .qcfServiceList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qcfCategory01 .qcfServiceItem:nth-child(even) .qcfServiceEntry {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .qcfCategoryNav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qcfServiceEntry {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+@media (hover: none) {
+  .qcfServiceEntry:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.qcfPage) {
+    scroll-behavior: auto;
+  }
+
+  .qcfVisualDiagram {
+    animation: none;
+  }
+
+  .qcfBreadcrumb a,
+  .qcfCategoryNav a,
+  .qcfServiceEntry,
+  .qcfSkeleton {
+    transition: none;
+    animation: none;
+  }
+
+  .qcfCategoryNav a:hover,
+  .qcfServiceEntry:hover {
+    transform: none;
+  }
+}
+
+.qcfLoadingPage {
+  background: #fff;
+}
+
+.qcfLoadingHero {
+  padding-block: 2rem 3.5rem;
+  background:
+    radial-gradient(ellipse at 86% 16%, rgb(212 175 55 / 6%), transparent 25rem),
+    linear-gradient(135deg, #f9fafb 0%, #fff 58%, #f4f8f8 100%);
+}
+
+.qcfSkeleton {
+  display: block;
+  border-radius: 9999px;
+  background:
+    linear-gradient(
+      100deg,
+      rgb(15 76 129 / 5%) 22%,
+      rgb(20 184 166 / 13%) 42%,
+      rgb(15 76 129 / 5%) 62%
+    );
+  background-size: 220% 100%;
+  animation: qcfSkeletonShimmer 1.8s ease-in-out infinite;
+}
+
+.qcfLoadingBreadcrumb {
+  display: flex;
+  gap: 0.6rem;
+  margin-block-end: clamp(2.5rem, 6vw, 5rem);
+}
+
+.qcfLoadingBreadcrumbItem {
+  width: 5rem;
+  height: 0.75rem;
+}
+
+.qcfLoadingBreadcrumbItemShort {
+  width: 8rem;
+}
+
+.qcfLoadingHeroContent {
+  display: flex;
+  min-height: clamp(24rem, 38vw, 32rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.qcfLoadingEyebrow {
+  width: 7rem;
+  height: 0.9rem;
+  margin-block-end: 0.5rem;
+}
+
+.qcfLoadingTitle {
+  width: min(72%, 42rem);
+  height: clamp(2.25rem, 5vw, 4rem);
+}
+
+.qcfLoadingTitleShort {
+  width: min(42%, 23rem);
+  margin-block-end: 0.75rem;
+}
+
+.qcfLoadingDescription {
+  width: min(78%, 52rem);
+  height: 0.8rem;
+}
+
+.qcfLoadingDescriptionShort {
+  width: min(58%, 38rem);
+}
+
+.qcfLoadingPills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.qcfLoadingPill {
+  min-height: 3.75rem;
+}
+
+.qcfLoadingCategory {
+  padding-block: clamp(3.75rem, 8vw, 7rem);
+}
+
+.qcfLoadingCategory:nth-child(even) {
+  background: #f9fafb;
+}
+
+.qcfLoadingCategoryHeading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  margin-block-end: clamp(2rem, 5vw, 3.75rem);
+}
+
+.qcfLoadingCategoryNumber {
+  width: clamp(3rem, 7vw, 5.5rem);
+  height: clamp(3rem, 7vw, 5.5rem);
+}
+
+.qcfLoadingCategoryTitle {
+  padding-block-start: 0.25rem;
+}
+
+.qcfLoadingCategoryRule {
+  width: 2.75rem;
+  height: 2px;
+  margin-block-end: 1rem;
+}
+
+.qcfLoadingCategoryTitleLine {
+  width: min(70vw, 34rem);
+  height: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.qcfLoadingCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.qcfLoadingCard {
+  display: grid;
+  min-height: 9rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgb(15 76 129 / 10%);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgb(10 51 87 / 5%);
+}
+
+.qcfLoadingCardIndex {
+  width: 2.55rem;
+  aspect-ratio: 1;
+}
+
+.qcfLoadingCardCopy {
+  display: grid;
+  gap: 1rem;
+  padding-block-start: 0.4rem;
+}
+
+.qcfLoadingCardTitle {
+  width: min(88%, 18rem);
+  height: 1rem;
+}
+
+.qcfLoadingCardText {
+  width: 100%;
+  height: 0.7rem;
+}
+
+.qcfLoadingCardTextShort {
+  width: 70%;
+}
+
+@keyframes qcfSkeletonShimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .qcfLoadingPills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .qcfLoadingCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .qcfLoadingHero {
+    padding-block-end: 2.5rem;
+  }
+
+  .qcfLoadingHeroContent {
+    min-height: 25rem;
+  }
+
+  .qcfLoadingPills,
+  .qcfLoadingCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .qcfLoadingCard {
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qcfLoadingPage .qcfSkeleton {
+    animation: none;
+  }
+}

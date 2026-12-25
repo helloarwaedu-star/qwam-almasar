@@ -1,0 +1,335 @@
+.training-page .trainingHero {
+  overflow: clip;
+}
+
+.training-page .trainingHeroHeading {
+  position: relative;
+  isolation: isolate;
+}
+
+.training-page .trainingHeroHeading::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-end: 7%;
+  width: min(25vw, 19rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(20 184 166 / 10%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.training-page .trainingHeroScene {
+  position: relative;
+  padding-block-end: 4.5rem;
+}
+
+.training-page .trainingPhotoFigure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.training-page .trainingPhotoMedia {
+  position: relative;
+  overflow: hidden;
+  background: #e8eef0;
+}
+
+.training-page .trainingPhotoImage {
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.training-page .trainingHeroFigure .trainingPhotoMedia {
+  aspect-ratio: 2.12;
+  min-height: 20rem;
+  box-shadow: 0 24px 56px rgb(10 51 87 / 14%);
+}
+
+.training-page .trainingHeroFigure .trainingPhotoImage {
+  object-position: center 42%;
+}
+
+.training-page .trainingPhotoCredit {
+  padding-block: 0.65rem;
+  color: rgb(55 65 81 / 75%);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.training-page .trainingPhotoCredit a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(15 76 129 / 30%);
+  text-underline-offset: 0.2em;
+  transition: color 200ms ease;
+}
+
+.training-page .trainingPhotoCredit a:hover {
+  color: #0f4c81;
+}
+
+.training-page .trainingHeroPhotoCredit {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.75rem;
+  z-index: 1;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.15rem;
+  background: rgb(10 51 87 / 65%);
+  color: rgb(255 255 255 / 90%);
+  backdrop-filter: blur(6px);
+}
+
+.training-page .trainingHeroPhotoCredit a {
+  text-decoration-color: rgb(255 255 255 / 45%);
+}
+
+.training-page .trainingHeroPhotoCredit a:hover {
+  color: #fff;
+}
+
+.training-page .trainingIntroPanel {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 5%;
+  width: min(52rem, 68%);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid rgb(15 76 129 / 9%);
+  border-inline-start: 4px solid #14b8a6;
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(10 51 87 / 12%);
+}
+
+.training-page .trainingIntroAccent {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 3rem;
+  height: 3px;
+  background: #d4af37;
+}
+
+.training-page .trainingServiceList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-page .trainingServiceItem {
+  min-width: 0;
+}
+
+.training-page .trainingServiceArticle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(15 76 129 / 12%);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow:
+    0 3px 8px rgb(10 51 87 / 4%),
+    0 14px 32px rgb(10 51 87 / 7%);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 380ms ease,
+    border-color 380ms ease,
+    box-shadow 360ms ease;
+}
+
+.training-page .trainingServicePhotoReveal,
+.training-page .trainingServiceFigure {
+  display: block;
+  min-width: 0;
+}
+
+.training-page .trainingServiceFigure .trainingPhotoMedia {
+  aspect-ratio: 1.55;
+}
+
+.training-page .trainingServiceCopy {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  transition: color 380ms ease;
+}
+
+.training-page .trainingServiceCopy h3,
+.training-page .trainingServiceCopy p {
+  transition: color 380ms ease;
+}
+
+.training-page .trainingServiceIndex {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 50%;
+  background: rgb(10 51 87 / 92%);
+  color: #d4af37;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgb(10 51 87 / 25%);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 380ms ease,
+    border-color 380ms ease,
+    color 380ms ease;
+}
+
+.training-page .trainingClosingStatement {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid rgb(15 76 129 / 12%);
+  border-radius: 2rem;
+  background:
+    radial-gradient(
+      ellipse at 92% 8%,
+      rgb(20 184 166 / 12%),
+      transparent 38%
+    ),
+    linear-gradient(120deg, #eaf1fb 0%, #f7fbfc 52%, #dff6f2 100%);
+  box-shadow: 0 20px 60px rgb(10 51 87 / 10%);
+}
+
+.training-page .trainingClosingStatement::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 82%);
+  border-radius: 1.6rem;
+  background: rgb(255 255 255 / 32%);
+  content: "";
+  pointer-events: none;
+}
+
+.training-page .trainingClosingRule {
+  position: absolute;
+  z-index: 1;
+  inset-block: 1.5rem;
+  inset-inline-start: 1.5rem;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #14b8a6, #d4af37);
+}
+
+.training-page .trainingClosingStatement::after {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-end: 7%;
+  width: clamp(8rem, 20vw, 17rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(15 76 129 / 9%);
+  border-radius: 50%;
+  content: "";
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.training-page .trainingClosingStatement p {
+  position: relative;
+  z-index: 2;
+  margin-inline: auto;
+  color: #0f4c81;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .training-page .trainingServiceArticle:hover {
+    transform: translateY(-4px);
+    border-color: rgb(20 184 166 / 54%);
+    background-color: #0a3357;
+    box-shadow:
+      0 7px 16px rgb(10 51 87 / 10%),
+      0 24px 48px rgb(10 51 87 / 20%);
+  }
+
+  .training-page .trainingServiceArticle:hover .trainingServiceCopy h3 {
+    color: #fff;
+  }
+
+  .training-page .trainingServiceArticle:hover .trainingServiceCopy p {
+    color: rgb(255 255 255 / 82%);
+  }
+
+  .training-page .trainingServiceArticle:hover .trainingServiceIndex {
+    transform: scale(1.05);
+    border-color: rgb(255 255 255 / 32%);
+    background-color: #14b8a6;
+    color: #0a3357;
+  }
+
+  .training-page .trainingServiceArticle:hover .trainingPhotoImage {
+    transform: scale(1.025);
+  }
+}
+
+@media (max-width: 1023px) {
+  .training-page .trainingServiceList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .training-page .trainingHeroScene {
+    padding-block-end: 0;
+  }
+
+  .training-page .trainingHeroFigure .trainingPhotoMedia {
+    aspect-ratio: 1.18;
+    min-height: 17rem;
+  }
+
+  .training-page .trainingIntroPanel {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 1rem);
+    margin-block-start: -1.25rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+  }
+
+  .training-page .trainingServiceList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .training-page .trainingPhotoImage,
+  .training-page .trainingPhotoCredit a,
+  .training-page .trainingServiceArticle,
+  .training-page .trainingServiceIndex,
+  .training-page .trainingServiceCopy h3,
+  .training-page .trainingServiceCopy p {
+    transition: none;
+  }
+
+  .training-page .trainingServiceArticle:hover {
+    transform: none;
+  }
+
+  .training-page .trainingServiceArticle:hover .trainingPhotoImage {
+    transform: none;
+  }
+}

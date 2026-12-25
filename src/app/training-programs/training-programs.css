@@ -1,0 +1,903 @@
+.trainingProgramsPage {
+  --training-navy: #0f4c81;
+  --training-deep: #082744;
+  --training-turquoise: #14b8a6;
+  --training-gold: #d4af37;
+  --training-gray: #374151;
+  overflow: clip;
+  background: #fff;
+  color: var(--training-gray);
+}
+
+.trainingProgramsHero {
+  position: relative;
+  overflow: hidden;
+  min-height: 43rem;
+  background: #082744;
+  color: #fff;
+}
+
+.trainingProgramsHero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(270deg, rgb(7 31 55 / 94%) 0%, rgb(7 31 55 / 86%) 28%, rgb(7 31 55 / 48%) 52%, rgb(7 31 55 / 8%) 76%, transparent 100%);
+  pointer-events: none;
+}
+
+.trainingProgramsHero::after {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: min(42vw, 38rem);
+  height: 100%;
+  border-inline-start: 1px solid rgb(255 255 255 / 12%);
+  content: "";
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 7%) 0 1px, transparent 1px),
+    linear-gradient(90deg, transparent 49.9%, rgb(255 255 255 / 7%) 50%, transparent 50.1%);
+  background-size: 100% 5.5rem, 5.5rem 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+  pointer-events: none;
+}
+
+.trainingProgramsHero__image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center 46%;
+  transform: scale(1.035);
+  animation: trainingHeroImageDrift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.trainingProgramsHero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 43rem;
+  grid-template-columns: minmax(0, 0.64fr) minmax(16rem, 0.36fr);
+  align-items: center;
+  gap: 3rem;
+  padding-block: 4.5rem;
+}
+
+.trainingProgramsHero__copy {
+  max-width: 49rem;
+  padding-inline-end: clamp(0rem, 2vw, 2rem);
+  text-shadow: 0 2px 22px rgb(7 31 55 / 30%);
+}
+
+.trainingProgramsHero__copy > * {
+  animation: trainingHeroContentIn 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.trainingProgramsHero__copy > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.trainingProgramsHero__copy > *:nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.trainingProgramsHero__copy > *:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+.trainingProgramsHero__copy > *:nth-child(5) {
+  animation-delay: 290ms;
+}
+
+.trainingProgramsBreadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.8rem;
+  padding: 0;
+  list-style: none;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.875rem;
+}
+
+.trainingProgramsBreadcrumb a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 35%);
+  text-underline-offset: 0.25em;
+}
+
+.trainingProgramsBreadcrumb a:focus-visible {
+  outline: 3px solid var(--training-gold);
+  outline-offset: 4px;
+}
+
+.trainingProgramsEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #82e4d8;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.trainingProgramsEyebrow::before {
+  width: 2.75rem;
+  height: 2px;
+  background: #d4af37;
+  content: "";
+}
+
+.trainingProgramsHero h1 {
+  max-width: 13ch;
+  margin-block-start: 1rem;
+  font-size: clamp(3.1rem, 6.2vw, 5.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.trainingProgramsIntro {
+  max-width: 44rem;
+  margin-block-start: 1.5rem;
+  color: rgb(255 255 255 / 84%);
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 2.05;
+}
+
+.trainingProgramsHeroActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-start: 2.1rem;
+}
+
+.trainingProgramsHeroPrimary,
+.trainingProgramsHeroSecondary {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-inline: 1.35rem;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    background 220ms ease,
+    color 220ms ease;
+}
+
+.trainingProgramsHeroPrimary {
+  background: #d4af37;
+  color: #082744;
+  box-shadow: 0 14px 34px rgb(212 175 55 / 18%);
+}
+
+.trainingProgramsHeroPrimary:hover {
+  background: #e0bf54;
+  box-shadow: 0 18px 38px rgb(212 175 55 / 28%);
+  transform: translateY(-3px);
+}
+
+.trainingProgramsHeroPrimary svg {
+  transition: transform 220ms ease;
+}
+
+.trainingProgramsHeroPrimary:hover svg {
+  transform: translateX(-0.25rem);
+}
+
+.trainingProgramsHeroSecondary {
+  border: 1px solid rgb(255 255 255 / 34%);
+  background: rgb(8 39 68 / 28%);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.trainingProgramsHeroSecondary:hover {
+  border-color: rgb(255 255 255 / 68%);
+  background: rgb(255 255 255 / 10%);
+  transform: translateY(-3px);
+}
+
+.trainingProgramsHeroPrimary:focus-visible,
+.trainingProgramsHeroSecondary:focus-visible {
+  outline: 3px solid #82e4d8;
+  outline-offset: 5px;
+}
+
+.trainingProgramsHeroStat {
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: auto 6rem;
+  align-items: end;
+  gap: 0.75rem;
+  margin-block-end: 0.5rem;
+  border-inline-end: 3px solid #d4af37;
+  padding: 1.1rem 1.25rem 1.1rem 0;
+  text-align: end;
+  text-shadow: 0 2px 16px rgb(7 31 55 / 45%);
+  animation: trainingHeroContentIn 800ms 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.trainingProgramsHeroStat__number {
+  color: #fff;
+  font-size: 4.25rem;
+  font-weight: 800;
+  line-height: 0.82;
+}
+
+.trainingProgramsHeroStat__label {
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.trainingProgramsHeroTransition {
+  position: absolute;
+  z-index: 2;
+  inset-inline: -5%;
+  inset-block-end: -2.2rem;
+  height: 4.5rem;
+  border-radius: 50% 50% 0 0;
+  background: #f7f9fa;
+  pointer-events: none;
+}
+
+.trainingProgramsHeroMark {
+  position: relative;
+  min-height: 18rem;
+  perspective: 900px;
+}
+
+.trainingProgramsHeroMark::before,
+.trainingProgramsHeroMark::after {
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgb(255 255 255 / 22%);
+  content: "";
+  transform: rotateX(58deg) rotateZ(-24deg);
+  box-shadow: 0 0 2.5rem rgb(20 184 166 / 12%);
+}
+
+.trainingProgramsHeroMark::after {
+  inset: 30%;
+  border-color: rgb(212 175 55 / 48%);
+  transform: rotateX(58deg) rotateZ(34deg);
+}
+
+.trainingProgramsHeroMark span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 7.5rem;
+  aspect-ratio: 0.78;
+  background: linear-gradient(145deg, rgb(255 255 255 / 24%), rgb(20 184 166 / 28%), #0f4c81);
+  box-shadow: 1.4rem 1.6rem 0 rgb(20 184 166 / 16%), 0 2rem 4rem rgb(0 0 0 / 34%);
+  transform: translate(-50%, -50%) rotateY(-18deg) rotateZ(-7deg);
+}
+
+.trainingProgramsCatalog {
+  padding-block: 5rem;
+  background: #f7f9fa;
+}
+
+.trainingProgramsCatalogHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-block-end: 2.5rem;
+  border-block-end: 1px solid rgb(15 76 129 / 12%);
+  padding-block-end: 1.5rem;
+}
+
+.trainingProgramsCatalogHeader p,
+.trainingTrackPrograms__header p {
+  margin-block-end: 0.65rem;
+  color: var(--training-turquoise);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.trainingProgramsCatalogHeader h2,
+.trainingTrackPrograms__header h2 {
+  color: var(--training-navy);
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 1.25;
+}
+
+.trainingProgramsCatalogHeader > span {
+  color: rgb(55 65 81 / 65%);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.trainingProgramsGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.trainingTrackReveal {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.trainingTrackReveal--1,
+.trainingTrackReveal--6,
+.trainingTrackReveal--7,
+.trainingTrackReveal--10 {
+  grid-column: span 6;
+}
+
+.trainingTrackCard {
+  display: flex;
+  height: 100%;
+  min-height: 31rem;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(15 76 129 / 10%);
+  background: #fff;
+  color: var(--training-gray);
+  text-decoration: none;
+  box-shadow: 0 14px 38px rgb(10 51 87 / 6%);
+  transition:
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 400ms ease,
+    border-color 400ms ease;
+}
+
+.trainingTrackCard:hover {
+  border-color: rgb(20 184 166 / 42%);
+  box-shadow: 0 24px 52px rgb(10 51 87 / 13%);
+  transform: translateY(-0.45rem);
+}
+
+.trainingTrackCard:focus-visible {
+  outline: 3px solid var(--training-navy);
+  outline-offset: 5px;
+}
+
+.trainingTrackCard__media {
+  position: relative;
+  border-block-end: 1px solid rgb(15 76 129 / 8%);
+}
+
+.trainingTrackImage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(135deg, rgb(15 76 129 / 18%), transparent 48%),
+    #e8eef2;
+}
+
+.trainingTrackImage__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(15 76 129 / 42%);
+  background:
+    linear-gradient(135deg, transparent 32%, rgb(212 175 55 / 14%) 32% 34%, transparent 34%),
+    linear-gradient(315deg, transparent 62%, rgb(20 184 166 / 13%) 62%);
+}
+
+.trainingTrackImage__photo {
+  z-index: 1;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trainingTrackCard:hover .trainingTrackImage__photo {
+  transform: scale(1.035);
+}
+
+.trainingTrackCard__index {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  width: 3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  background: rgb(8 39 68 / 82%);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.trainingTrackCard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.trainingTrackCard__body h3 {
+  color: var(--training-navy);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.trainingTrackCard__body > p {
+  margin-block-start: 0.8rem;
+  color: var(--training-gray);
+  line-height: 1.9;
+}
+
+.trainingTrackCard__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: auto;
+  border-block-start: 1px solid rgb(15 76 129 / 10%);
+  padding-block-start: 1.15rem;
+  color: var(--training-navy);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.trainingTrackCard__footer svg {
+  color: var(--training-turquoise);
+  transition: transform 200ms ease;
+}
+
+.trainingTrackCard:hover .trainingTrackCard__footer svg {
+  transform: translateX(-0.35rem);
+}
+
+.trainingProgramsNote {
+  background: var(--training-deep);
+  color: #fff;
+  padding-block: 5rem;
+}
+
+.trainingProgramsNote__grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.trainingProgramsNote__heading p {
+  color: var(--training-gold);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.trainingProgramsNote__heading h2 {
+  margin-block-start: 1rem;
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  line-height: 1.35;
+}
+
+.trainingProgramsNote__copy p {
+  color: rgb(255 255 255 / 78%);
+  font-size: 1.05rem;
+  line-height: 2.1;
+}
+
+.trainingProgramsNote__copy p + p {
+  margin-block-start: 1.25rem;
+}
+
+.trainingProgramsCta {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+  border-block-end: 1px solid var(--training-gold);
+  color: #fff;
+  font-weight: 800;
+  transition: gap 200ms ease, color 200ms ease;
+}
+
+.trainingProgramsCta:hover {
+  gap: 1.15rem;
+  color: var(--training-gold);
+}
+
+.trainingProgramsCta:focus-visible,
+.trainingTrackDetailNote a:focus-visible,
+.trainingTrackPagination a:focus-visible {
+  outline: 3px solid var(--training-gold);
+  outline-offset: 5px;
+}
+
+.trainingTrackDetailHero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #071f37, #0a3357);
+  color: #fff;
+}
+
+.trainingTrackDetailHero__inner {
+  display: grid;
+  min-height: 36rem;
+  grid-template-columns: minmax(0, 0.86fr) minmax(20rem, 1.14fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: 4.5rem;
+}
+
+.trainingTrackDetailHero__copy h1 {
+  max-width: 12ch;
+  margin-block-start: 1rem;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.08;
+}
+
+.trainingTrackDetailHero__copy > p:not(.trainingProgramsEyebrow) {
+  max-width: 38rem;
+  margin-block-start: 1.5rem;
+  color: rgb(255 255 255 / 76%);
+  line-height: 2;
+}
+
+.trainingTrackDetailCount {
+  display: inline-flex;
+  margin-block-start: 1.5rem;
+  border-inline-start: 3px solid var(--training-gold);
+  padding-inline-start: 1rem;
+  color: var(--training-gold);
+  font-weight: 800;
+}
+
+.trainingTrackDetailHero__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgb(255 255 255 / 18%);
+  box-shadow: 2.25rem 2.25rem 0 rgb(20 184 166 / 12%);
+}
+
+.trainingTrackPrograms {
+  padding-block: 5.5rem;
+  background: #fff;
+}
+
+.trainingTrackPrograms__header {
+  margin-block-end: 2.5rem;
+}
+
+.trainingTrackPrograms__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: training-program;
+}
+
+.trainingTrackPrograms__list li {
+  min-width: 0;
+}
+
+.trainingTrackProgram {
+  display: grid;
+  min-height: 8.5rem;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  border-block-end: 1px solid rgb(15 76 129 / 14%);
+  background: #f7f9fa;
+  padding: 1.25rem 1.5rem;
+  transition: background 220ms ease, border-color 220ms ease;
+}
+
+.trainingTrackProgram:hover {
+  border-color: var(--training-turquoise);
+  background: #f0f7f7;
+}
+
+.trainingTrackProgram > span {
+  color: var(--training-turquoise);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.trainingTrackProgram h3 {
+  color: var(--training-navy);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.trainingTrackDetailNote {
+  border-block-start: 1px solid rgb(212 175 55 / 20%);
+  background: #0a3357;
+  color: #fff;
+}
+
+.trainingTrackDetailNote__inner {
+  display: flex;
+  min-height: 8.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.trainingTrackDetailNote p {
+  max-width: 44rem;
+  color: rgb(255 255 255 / 78%);
+  line-height: 1.9;
+}
+
+.trainingTrackDetailNote a {
+  display: inline-flex;
+  min-height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  border-block-end: 1px solid var(--training-gold);
+  font-weight: 800;
+}
+
+.trainingTrackPagination {
+  border-block-start: 1px solid rgb(15 76 129 / 10%);
+  background: #fff;
+}
+
+.trainingTrackPagination__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trainingTrackPagination a {
+  display: flex;
+  min-height: 8.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: var(--training-navy);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+
+.trainingTrackPagination a + a {
+  justify-content: flex-end;
+  border-inline-start: 1px solid rgb(15 76 129 / 10%);
+  text-align: end;
+}
+
+.trainingTrackPagination a:hover {
+  background: #f7f9fa;
+}
+
+.trainingTrackPagination small {
+  display: block;
+  margin-block-end: 0.35rem;
+  color: rgb(55 65 81 / 62%);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@keyframes trainingHeroImageDrift {
+  from {
+    transform: scale(1.035) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.075) translate3d(-0.35%, -0.25%, 0);
+  }
+}
+
+@keyframes trainingHeroContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1023px) {
+  .trainingProgramsHero__inner {
+    grid-template-columns: minmax(0, 1fr) 10rem;
+  }
+
+  .trainingProgramsHero::before {
+    background:
+      linear-gradient(270deg, rgb(7 31 55 / 96%) 0%, rgb(7 31 55 / 78%) 38%, rgb(7 31 55 / 38%) 68%, rgb(7 31 55 / 12%) 100%);
+  }
+
+  .trainingTrackReveal,
+  .trainingTrackReveal--1,
+  .trainingTrackReveal--6,
+  .trainingTrackReveal--7,
+  .trainingTrackReveal--10 {
+    grid-column: span 6;
+  }
+
+  .trainingTrackDetailHero__inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
+  }
+
+  .trainingTrackPrograms__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .trainingProgramsHero {
+    min-height: 38rem;
+  }
+
+  .trainingProgramsHero::before {
+    background:
+      linear-gradient(180deg, rgb(7 31 55 / 12%) 0%, rgb(7 31 55 / 25%) 28%, rgb(7 31 55 / 92%) 82%, rgb(7 31 55 / 96%) 100%);
+  }
+
+  .trainingProgramsHero::after {
+    width: 70%;
+    opacity: 0.45;
+  }
+
+  .trainingProgramsHero__image {
+    object-position: 63% 44%;
+  }
+
+  .trainingProgramsHero__inner,
+  .trainingTrackDetailHero__inner,
+  .trainingProgramsNote__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trainingProgramsHero__inner {
+    min-height: 38rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    padding-block: 4.5rem 5.25rem;
+  }
+
+  .trainingProgramsHero__copy {
+    max-width: 40rem;
+  }
+
+  .trainingProgramsHero h1 {
+    max-width: 11ch;
+    font-size: clamp(2.65rem, 12vw, 4.2rem);
+  }
+
+  .trainingProgramsBreadcrumb ol {
+    margin-block-end: 1.25rem;
+  }
+
+  .trainingProgramsIntro {
+    max-width: 34rem;
+    line-height: 1.85;
+  }
+
+  .trainingProgramsHeroActions {
+    gap: 0.65rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .trainingProgramsHeroPrimary,
+  .trainingProgramsHeroSecondary {
+    min-height: 3.1rem;
+  }
+
+  .trainingProgramsHeroStat {
+    display: none;
+  }
+
+  .trainingProgramsHeroTransition {
+    inset-inline: -20%;
+    height: 3.5rem;
+    inset-block-end: -1.7rem;
+  }
+
+  .trainingProgramsHeroMark {
+    display: none;
+  }
+
+  .trainingProgramsCatalog {
+    padding-block: 3.5rem;
+  }
+
+  .trainingProgramsCatalogHeader {
+    align-items: flex-start;
+  }
+
+  .trainingProgramsCatalogHeader > span {
+    display: none;
+  }
+
+  .trainingTrackReveal,
+  .trainingTrackReveal--1,
+  .trainingTrackReveal--6,
+  .trainingTrackReveal--7,
+  .trainingTrackReveal--10 {
+    grid-column: 1 / -1;
+  }
+
+  .trainingTrackCard {
+    min-height: 27rem;
+  }
+
+  .trainingProgramsNote,
+  .trainingTrackPrograms {
+    padding-block: 3.5rem;
+  }
+
+  .trainingTrackDetailHero__inner {
+    min-height: auto;
+    padding-block: 3.5rem;
+  }
+
+  .trainingTrackDetailHero__copy h1 {
+    font-size: clamp(2.7rem, 13vw, 4.2rem);
+  }
+
+  .trainingTrackDetailHero__image {
+    order: 2;
+    box-shadow: 1rem 1rem 0 rgb(20 184 166 / 12%);
+  }
+
+  .trainingTrackPrograms__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trainingTrackProgram {
+    min-height: 7.25rem;
+  }
+
+  .trainingTrackDetailNote__inner {
+    min-height: 10rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .trainingTrackPagination__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trainingTrackPagination a {
+    min-height: 7rem;
+  }
+
+  .trainingTrackPagination a + a {
+    border-block-start: 1px solid rgb(15 76 129 / 10%);
+    border-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainingTrackCard,
+  .trainingTrackCard__footer svg,
+  .trainingTrackImage__photo,
+  .trainingProgramsCta,
+  .trainingProgramsHeroPrimary,
+  .trainingProgramsHeroPrimary svg,
+  .trainingProgramsHeroSecondary {
+    transition: none;
+  }
+
+  .trainingTrackCard:hover,
+  .trainingTrackCard:hover .trainingTrackImage__photo {
+    transform: none;
+  }
+
+  .trainingProgramsHero__image,
+  .trainingProgramsHero__copy > *,
+  .trainingProgramsHeroStat {
+    animation: none;
+  }
+}

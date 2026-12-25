@@ -1,0 +1,719 @@
+.developmentTrainingPage {
+  --development-navy: #0f4c81;
+  --development-dark: #0a3357;
+  --development-turquoise: #14b8a6;
+  --development-gold: #d4af37;
+  --development-gray: #374151;
+  --development-paper: #f9fafb;
+  background: var(--development-paper);
+  color: var(--development-gray);
+}
+
+.developmentTrainingHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.5rem 2.25rem;
+  background:
+    radial-gradient(ellipse at 12% 86%, rgb(20 184 166 / 14%), transparent 32rem),
+    var(--development-dark);
+  color: #fff;
+}
+
+.developmentTrainingHero::before,
+.developmentTrainingHero::after {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.developmentTrainingHero::before {
+  inset-block-start: -16rem;
+  inset-inline-start: -8rem;
+  width: 30rem;
+  height: 30rem;
+}
+
+.developmentTrainingHero::after {
+  inset-block-end: -23rem;
+  inset-inline-end: 10%;
+  width: 40rem;
+  height: 40rem;
+  border-color: rgb(212 175 55 / 18%);
+}
+
+.developmentTrainingBreadcrumb,
+.developmentTrainingHeroGrid,
+.developmentTrainingHeroFoot {
+  position: relative;
+  z-index: 1;
+}
+
+.developmentTrainingBreadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  color: rgb(255 255 255 / 62%);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  list-style: none;
+}
+
+.developmentTrainingBreadcrumb a {
+  color: rgb(255 255 255 / 78%);
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.developmentTrainingBreadcrumb a:hover,
+.developmentTrainingExplore:hover {
+  color: var(--development-gold);
+}
+
+.developmentTrainingBreadcrumb a:focus-visible,
+.developmentTrainingExplore:focus-visible,
+.developmentTrainingContactLink:focus-visible {
+  outline: 2px solid var(--development-gold);
+  outline-offset: 5px;
+}
+
+.developmentTrainingHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(19rem, 0.95fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+  padding-block: clamp(3.5rem, 7vw, 6.25rem) clamp(3.25rem, 6vw, 5rem);
+}
+
+.developmentTrainingHeroCopy {
+  max-width: 48rem;
+}
+
+.developmentTrainingEyebrow,
+.developmentTrainingSectionEyebrow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+  color: var(--development-turquoise);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.developmentTrainingEyebrow > span {
+  width: 2rem;
+  height: 2px;
+  background: var(--development-gold);
+}
+
+.developmentTrainingHeroCopy h1 {
+  max-width: 11ch;
+  margin-block-start: 1.2rem;
+  color: #fff;
+  font-size: clamp(3rem, 6.1vw, 5.6rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.developmentTrainingIntroduction {
+  max-width: 44rem;
+  margin-block-start: clamp(1.25rem, 2.5vw, 1.9rem);
+  border-inline-start: 2px solid var(--development-turquoise);
+  padding-inline-start: clamp(1rem, 2.5vw, 1.6rem);
+  color: rgb(255 255 255 / 78%);
+  font-size: clamp(1rem, 1.15vw, 1.075rem);
+  line-height: 2;
+}
+
+.developmentTrainingExplore {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+  border-block-end: 1px solid rgb(212 175 55 / 55%);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.developmentTrainingExplore svg,
+.developmentTrainingContactLink svg {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.developmentTrainingExplore:hover svg,
+.developmentTrainingContactLink:hover svg {
+  transform: translateX(-4px);
+}
+
+.developmentTrainingVisualReveal {
+  min-width: 0;
+}
+
+.developmentTrainingHeroVisual {
+  position: relative;
+  min-height: clamp(23rem, 39vw, 34rem);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: #102c44;
+  isolation: isolate;
+}
+
+.developmentTrainingHeroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.developmentTrainingHeroImageShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgb(5 26 45 / 44%), transparent 45%),
+    linear-gradient(90deg, rgb(5 26 45 / 32%), transparent 62%);
+}
+
+.developmentTrainingVisualFrame {
+  position: absolute;
+  inset: 1.1rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  pointer-events: none;
+}
+
+.developmentTrainingVisualSeal {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(20 184 166 / 60%);
+  border-radius: 50%;
+}
+
+.developmentTrainingVisualSeal::after {
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgb(212 175 55 / 65%);
+  border-radius: 50%;
+  content: "";
+}
+
+.developmentTrainingHeroFoot {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  color: rgb(255 255 255 / 58%);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.developmentTrainingHeroFootRule {
+  width: 3.5rem;
+  height: 1px;
+  background: rgb(212 175 55 / 75%);
+}
+
+.developmentTrainingServices {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--development-paper);
+}
+
+.developmentTrainingSectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+}
+
+.developmentTrainingSectionEyebrow {
+  gap: 0.7rem;
+  color: #0f766e;
+  font-size: 0.8125rem;
+  letter-spacing: 0.025em;
+}
+
+.developmentTrainingSectionEyebrow > span {
+  color: var(--development-gold);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.developmentTrainingSectionHeading h2,
+.developmentTrainingClosingPanel h2 {
+  margin-block-start: 0.8rem;
+  color: var(--development-navy);
+  font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.developmentTrainingSectionNote {
+  max-width: 24rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.developmentTrainingGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.developmentTrainingItem {
+  min-width: 0;
+  grid-column: span 4;
+}
+
+.developmentTrainingItem:nth-child(-n + 2),
+.developmentTrainingItem:nth-last-child(-n + 2) {
+  grid-column: span 6;
+}
+
+.developmentTrainingReveal {
+  height: 100%;
+}
+
+.developmentTrainingCard {
+  position: relative;
+  min-height: clamp(25rem, 33vw, 29rem);
+  height: 100%;
+  overflow: hidden;
+  background: #d7dce2;
+  isolation: isolate;
+}
+
+.developmentTrainingDisclosure {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.developmentTrainingSummary {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.developmentTrainingSummary::-webkit-details-marker {
+  display: none;
+}
+
+.developmentTrainingSummary::marker {
+  content: "";
+}
+
+.developmentTrainingImage {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.developmentTrainingShade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(5 26 45 / 3%) 15%,
+    rgb(5 26 45 / 28%) 53%,
+    rgb(5 26 45 / 88%) 100%
+  );
+  transition: opacity 420ms ease;
+}
+
+.developmentTrainingNumber {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.25rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 62%);
+  background: rgb(10 51 87 / 58%);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.developmentTrainingTitle {
+  max-width: 20ch;
+  color: #fff;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 750;
+  line-height: 1.5;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgb(5 26 45 / 34%);
+}
+
+.developmentTrainingPrompt {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  left: 1.5rem;
+  right: auto;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 68%);
+  color: #fff;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.developmentTrainingClose {
+  display: none;
+}
+
+.developmentTrainingPanel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.4rem, 2.8vw, 2.25rem);
+  overflow: auto;
+  background:
+    linear-gradient(145deg, rgb(15 76 129 / 97%), rgb(10 51 87 / 98%)),
+    var(--development-dark);
+  color: #fff;
+  transform: translateY(101%);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  overscroll-behavior: contain;
+}
+
+.developmentTrainingPanelTopline {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  margin-block-end: clamp(1rem, 2.5vw, 1.8rem);
+  color: var(--development-gold);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.developmentTrainingPanelRule {
+  width: 4rem;
+  height: 1px;
+  background: rgb(212 175 55 / 75%);
+}
+
+.developmentTrainingPanel h3 {
+  max-width: 22ch;
+  margin: 0 0 0.9rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.developmentTrainingPanel p {
+  margin: 0;
+  color: rgb(255 255 255 / 86%);
+  font-size: clamp(0.95rem, 1.1vw, 1rem);
+  line-height: 1.9;
+}
+
+.developmentTrainingPanelAccent {
+  width: 2rem;
+  height: 2px;
+  margin-block-start: 1.4rem;
+  background: var(--development-turquoise);
+}
+
+.developmentTrainingDisclosure[open] + .developmentTrainingPanel,
+.developmentTrainingCard:has(.developmentTrainingSummary:focus-visible)
+  .developmentTrainingPanel {
+  transform: translateY(0);
+}
+
+.developmentTrainingDisclosure[open] > .developmentTrainingSummary {
+  z-index: 3;
+  inset: auto;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 72%);
+  background: rgb(10 51 87 / 30%);
+}
+
+.developmentTrainingDisclosure[open] {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.developmentTrainingDisclosure[open] > .developmentTrainingSummary {
+  pointer-events: auto;
+}
+
+.developmentTrainingDisclosure[open] .developmentTrainingImage,
+.developmentTrainingDisclosure[open] .developmentTrainingShade,
+.developmentTrainingDisclosure[open] .developmentTrainingNumber,
+.developmentTrainingDisclosure[open] .developmentTrainingTitle,
+.developmentTrainingDisclosure[open] .developmentTrainingPrompt {
+  display: none;
+}
+
+.developmentTrainingDisclosure[open] .developmentTrainingClose {
+  display: block;
+  color: #fff;
+}
+
+.developmentTrainingSummary:focus-visible {
+  outline: 3px solid var(--development-gold);
+  outline-offset: -6px;
+}
+
+.developmentTrainingCard:has(.developmentTrainingSummary:focus-visible) {
+  outline: 3px solid var(--development-gold);
+  outline-offset: -6px;
+}
+
+.developmentTrainingDisclosure[open] > .developmentTrainingSummary:focus-visible {
+  outline: 2px solid var(--development-gold);
+  outline-offset: 3px;
+}
+
+.developmentTrainingClosing {
+  padding-block: 0 clamp(4rem, 8vw, 7rem);
+}
+
+.developmentTrainingClosingPanel {
+  position: relative;
+  display: flex;
+  min-height: 14rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  border: 1px solid rgb(15 76 129 / 14%);
+  padding: clamp(1.5rem, 5vw, 3.75rem);
+  background: #fff;
+}
+
+.developmentTrainingClosingPanel > div,
+.developmentTrainingContactLink {
+  position: relative;
+  z-index: 1;
+}
+
+.developmentTrainingContactLink {
+  display: inline-flex;
+  min-height: 3.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border: 1px solid var(--development-dark);
+  padding-inline: 1.4rem;
+  background: var(--development-dark);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.developmentTrainingContactLink:hover {
+  transform: translateY(-2px);
+  border-color: var(--development-navy);
+  background: var(--development-navy);
+}
+
+.developmentTrainingClosingMark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 25%;
+  width: 13rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(212 175 55 / 20%);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.developmentTrainingClosingMark::after {
+  position: absolute;
+  inset: 1.5rem;
+  border: 1px solid rgb(20 184 166 / 22%);
+  border-radius: 50%;
+  content: "";
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .developmentTrainingCard:hover .developmentTrainingPanel {
+    transform: translateY(0);
+  }
+
+  .developmentTrainingCard:hover .developmentTrainingImage {
+    transform: scale(1.035);
+  }
+
+  .developmentTrainingCard:hover .developmentTrainingPrompt {
+    border-color: var(--development-gold);
+    background: var(--development-gold);
+    color: var(--development-dark);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .developmentTrainingHeroGrid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(15rem, 0.95fr);
+    gap: 1.75rem;
+  }
+
+  .developmentTrainingHeroVisual {
+    min-height: 25rem;
+  }
+
+  .developmentTrainingGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .developmentTrainingItem,
+  .developmentTrainingItem:nth-child(-n + 2),
+  .developmentTrainingItem:nth-last-child(-n + 2) {
+    grid-column: span 1;
+  }
+
+  .developmentTrainingCard {
+    min-height: 27rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .developmentTrainingHero {
+    padding-block-start: 1rem;
+  }
+
+  .developmentTrainingBreadcrumb ol {
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .developmentTrainingHeroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 3rem 2.25rem;
+  }
+
+  .developmentTrainingHeroCopy h1 {
+    max-width: 12ch;
+    font-size: clamp(2.55rem, 11vw, 3.7rem);
+  }
+
+  .developmentTrainingIntroduction {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .developmentTrainingHeroVisual {
+    min-height: clamp(17rem, 74vw, 25rem);
+  }
+
+  .developmentTrainingSectionHeading {
+    display: block;
+  }
+
+  .developmentTrainingSectionNote {
+    margin-block-start: 1rem;
+  }
+
+  .developmentTrainingGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .developmentTrainingCard {
+    min-height: clamp(26rem, 112vw, 30rem);
+  }
+
+  .developmentTrainingTitle,
+  .developmentTrainingPanel h3 {
+    font-size: 1.55rem;
+  }
+
+  .developmentTrainingPanel {
+    padding: 1.5rem;
+  }
+
+  .developmentTrainingPanel p {
+    font-size: 1rem;
+  }
+
+  .developmentTrainingClosingPanel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .developmentTrainingContactLink {
+    width: 100%;
+  }
+
+  .developmentTrainingClosingMark {
+    inset-inline-end: -8rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .developmentTrainingHeroCopy h1 {
+    font-size: 2.45rem;
+  }
+
+  .developmentTrainingCard {
+    min-height: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .developmentTrainingBreadcrumb a,
+  .developmentTrainingExplore,
+  .developmentTrainingExplore svg,
+  .developmentTrainingContactLink,
+  .developmentTrainingContactLink svg,
+  .developmentTrainingImage,
+  .developmentTrainingPanel,
+  .developmentTrainingPrompt {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}
