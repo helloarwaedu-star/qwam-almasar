@@ -1,4 +1,4 @@
-import { contactInfo } from "@/content";
+import nodemailer from "nodemailer";
 import {
   contactFormSchema,
   contactInquiryLabels,
@@ -6,7 +6,8 @@ import {
 import { checkContactRateLimit } from "@/lib/contact-rate-limit";
 
 const MAX_BODY_BYTES = 12_000;
-const PROVIDER_TIMEOUT_MS = 10_000;
+const SMTP_TIMEOUT_MS = 10_000;
+const EMAIL_ADDRESS_PATTERN = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
 function jsonResponse(
   body: Record<string, unknown>,
@@ -43,6 +44,19 @@ function getFieldErrors(issues: Array<{ path: PropertyKey[]; message: string }>)
   }
 
   return fieldErrors;
+}
+
+function getErrorCode(error: unknown) {
+  if (
+    error &&
+    typeof error === "object" &&
+    "code" in error &&
+    typeof error.code === "string"
+  ) {
+    return error.code;
+  }
+
+  return null;
 }
 
 export async function POST(request: Request) {
@@ -130,14 +144,28 @@ export async function POST(request: Request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY?.trim();
-    const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim();
+    const smtpHost = process.env.SMTP_HOST?.trim();
+    const smtpPort = Number(process.env.SMTP_PORT);
+    const smtpSecure = process.env.SMTP_SECURE?.trim().toLowerCase();
+    const smtpUser = process.env.SMTP_USER?.trim();
+    const smtpPassword = process.env.SMTP_PASSWORD;
+    const fromEmail = process.env.SMTP_FROM_EMAIL?.trim();
+    const toEmail = process.env.CONTACT_TO_EMAIL?.trim();
     if (
-      !apiKey ||
+      !smtpHost ||
+      /[\r\n]/.test(smtpHost) ||
+      smtpPort !== 465 ||
+      smtpSecure !== "true" ||
+      !smtpUser ||
+      /[\r\n]/.test(smtpUser) ||
+      !EMAIL_ADDRESS_PATTERN.test(smtpUser) ||
+      !smtpPassword ||
       !fromEmail ||
-      /[\r\n]/.test(apiKey) ||
       /[\r\n]/.test(fromEmail) ||
-      !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(fromEmail)
+      !EMAIL_ADDRESS_PATTERN.test(fromEmail) ||
+      !toEmail ||
+      /[\r\n]/.test(toEmail) ||
+      !EMAIL_ADDRESS_PATTERN.test(toEmail)
     ) {
       return jsonResponse(
         {
@@ -171,53 +199,34 @@ export async function POST(request: Request) {
       message,
     ].join("\n");
 
-    const providerResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure === "true",
+      auth: {
+        user: smtpUser,
+        pass: smtpPassword,
       },
-      body: JSON.stringify({
-        from: `قوام المسار <${fromEmail}>`,
-        to: [contactInfo.email],
-        reply_to: email,
-        subject: `[${inquiryLabel}] ${subject}`,
-        text,
-      }),
-      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
-      cache: "no-store",
+      connectionTimeout: SMTP_TIMEOUT_MS,
+      greetingTimeout: SMTP_TIMEOUT_MS,
+      socketTimeout: SMTP_TIMEOUT_MS,
+    });
+    const delivery = await transporter.sendMail({
+      from: {
+        name: "قوام المسار",
+        address: fromEmail,
+      },
+      to: toEmail,
+      replyTo: email,
+      subject: `[${inquiryLabel}] ${subject}`,
+      text,
+    });
+    const recipientAccepted = delivery.accepted.some((recipient) => {
+      return recipient.toLowerCase() === toEmail.toLowerCase();
     });
 
-    if (!providerResponse.ok) {
-      console.error(
-        "[contact] Email provider returned HTTP status",
-        providerResponse.status,
-      );
-      return jsonResponse(
-        {
-          ok: false,
-          code: "DELIVERY_FAILED",
-          message: "تعذر إرسال الرسالة حاليًا، يرجى المحاولة مرة أخرى.",
-        },
-        502,
-      );
-    }
-
-    let providerResult: unknown;
-    try {
-      providerResult = await providerResponse.json();
-    } catch {
-      providerResult = null;
-    }
-
-    if (
-      !providerResult ||
-      typeof providerResult !== "object" ||
-      !("id" in providerResult) ||
-      typeof providerResult.id !== "string" ||
-      !providerResult.id
-    ) {
-      console.error("[contact] Email provider returned an unexpected response");
+    if (!recipientAccepted) {
+      console.error("[contact] SMTP server did not accept the contact recipient");
       return jsonResponse(
         {
           ok: false,
@@ -230,7 +239,11 @@ export async function POST(request: Request) {
 
     return jsonResponse({ ok: true }, 200);
   } catch (error) {
-    if (error instanceof Error && error.name === "TimeoutError") {
+    const errorCode = getErrorCode(error);
+    if (
+      (error instanceof Error && error.name === "TimeoutError") ||
+      errorCode === "ETIMEDOUT"
+    ) {
       return jsonResponse(
         {
           ok: false,
@@ -238,6 +251,18 @@ export async function POST(request: Request) {
           message: "استغرق إرسال الرسالة وقتًا أطول من المعتاد. يرجى المحاولة مجددًا.",
         },
         504,
+      );
+    }
+
+    if (errorCode) {
+      console.error("[contact] SMTP delivery failed", errorCode);
+      return jsonResponse(
+        {
+          ok: false,
+          code: "DELIVERY_FAILED",
+          message: "تعذر إرسال الرسالة حاليًا، يرجى المحاولة مرة أخرى.",
+        },
+        502,
       );
     }
 
@@ -252,10 +277,7 @@ export async function POST(request: Request) {
       );
     }
 
-    console.error(
-      "[contact] Unexpected error",
-      error instanceof Error ? error.name : "unknown",
-    );
+    console.error("[contact] Unexpected error");
     return jsonResponse(
       {
         ok: false,
