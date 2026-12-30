@@ -98,20 +98,32 @@ export async function POST(request: Request) {
       );
     }
 
-    const contentLength = Number(request.headers.get("content-length"));
-    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-      return jsonResponse(
-        { ok: false, code: "PAYLOAD_TOO_LARGE", message: "حجم الرسالة أكبر من المسموح." },
-        413,
-      );
-    }
-
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-      return jsonResponse(
-        { ok: false, code: "PAYLOAD_TOO_LARGE", message: "حجم الرسالة أكبر من المسموح." },
-        413,
-      );
+    let rawBody = "";
+    let bodyByteLength = 0;
+    if (request.body) {
+      const reader = request.body.getReader();
+      const decoder = new TextDecoder("utf-8", { fatal: true });
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          bodyByteLength += value.length;
+          if (bodyByteLength > MAX_BODY_BYTES) {
+            await reader.cancel();
+            return jsonResponse(
+              { ok: false, code: "PAYLOAD_TOO_LARGE", message: "حجم الرسالة أكبر من المسموح." },
+              413,
+            );
+          }
+          rawBody += decoder.decode(value, { stream: true });
+        }
+        rawBody += decoder.decode();
+      } catch {
+        return jsonResponse(
+          { ok: false, code: "INVALID_REQUEST", message: "تعذر معالجة الطلب." },
+          400,
+        );
+      }
     }
 
     let body: unknown;

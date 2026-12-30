@@ -23,7 +23,7 @@ export const contactFormSchema = z
       .trim()
       .min(2, "يرجى إدخال الاسم الكامل.")
       .max(100, "يجب ألا يتجاوز الاسم 100 حرف.")
-      .refine((value) => !/[\u0000-\u001f\u007f]/.test(value), {
+      .refine((value) => !/[\u0000-\u001f\u007f\r\n]/.test(value), {
         message: "يحتوي الاسم على رموز غير صالحة.",
       }),
     email: z
@@ -50,7 +50,7 @@ export const contactFormSchema = z
       .trim()
       .min(3, "يرجى إدخال عنوان للرسالة (3 أحرف على الأقل).")
       .max(150, "يجب ألا يتجاوز عنوان الرسالة 150 حرفًا.")
-      .refine((value) => !/[\u0000-\u001f\u007f]/.test(value), {
+      .refine((value) => !/[\u0000-\u001f\u007f\r\n]/.test(value), {
         message: "يحتوي العنوان على رموز غير صالحة.",
       }),
     message: z
@@ -58,9 +58,14 @@ export const contactFormSchema = z
       .trim()
       .min(10, "يرجى كتابة تفاصيل الرسالة (10 أحرف على الأقل).")
       .max(5000, "يجب ألا تتجاوز تفاصيل الرسالة 5000 حرف.")
-      .refine((value) => !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value), {
-        message: "تحتوي الرسالة على رموز غير صالحة.",
-      }),
+      .refine(
+        (value) =>
+          !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) &&
+          !/\r/.test(value),
+        {
+          message: "تحتوي الرسالة على رموز غير صالحة.",
+        },
+      ),
     website: z.string().max(200).optional(),
   })
   .strict();

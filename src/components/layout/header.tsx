@@ -211,14 +211,14 @@ function ServiceMenu({
                 href={sector.href}
                 onClick={closeMenu}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`group flex min-h-16 items-center justify-between gap-5 rounded-xl border-s-2 py-3 pe-3 ps-2 text-lg font-bold leading-8 transition-[background-color,border-color,color] duration-200 hover:bg-off-white hover:text-turquoise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy sm:min-h-20 sm:text-xl motion-reduce:transition-none ${
+                className={`group flex min-h-16 items-center justify-between gap-5 rounded-xl border-s-2 py-3 pe-3 ps-2 text-lg font-bold leading-8 transition-[background-color,border-color,color] duration-200 hover:bg-off-white hover:text-turquoise-contrast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy sm:min-h-20 sm:text-xl motion-reduce:transition-none ${
                   isActive
                     ? "border-gold bg-soft-surface text-navy"
                     : "border-transparent text-navy"
                 }`}
               >
                 <span className="flex items-start gap-4">
-                  <span className="pt-1 text-sm font-bold tracking-wider text-turquoise">
+                  <span className="pt-1 text-sm font-bold tracking-wider text-turquoise-contrast">
                     {toArabicDigits(String(index + 1).padStart(2, "0"))}
                   </span>
                   {sector.title}
@@ -226,7 +226,7 @@ function ServiceMenu({
                 <ArrowLeft
                   aria-hidden="true"
                   size={18}
-                  className={`shrink-0 text-turquoise transition-all duration-200 motion-reduce:transition-none ${
+                  className={`shrink-0 text-turquoise-contrast transition-all duration-200 motion-reduce:transition-none ${
                     isActive
                       ? "-translate-x-1 opacity-100"
                       : "opacity-0 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -254,7 +254,7 @@ function ServiceMenu({
                         <ChevronDown
                           aria-hidden="true"
                           size={16}
-                          className={`shrink-0 text-turquoise transition-transform duration-200 motion-reduce:transition-none ${
+                          className={`shrink-0 text-turquoise-contrast transition-transform duration-200 motion-reduce:transition-none ${
                             isConsultingExpanded ? "rotate-180" : ""
                           }`}
                         />
@@ -329,7 +329,7 @@ function ServiceMenu({
       </div>
 
       <aside className="rounded-2xl border border-navy/10 border-t-2 border-t-gold bg-off-white p-6 lg:border-t lg:border-s-2 lg:border-s-gold lg:p-7">
-        <p className="text-sm font-bold text-turquoise">خدماتنا</p>
+        <p className="text-sm font-bold text-turquoise-contrast">خدماتنا</p>
         <h3 className="mt-3 text-xl font-bold leading-8 text-navy">
           حلول استشارية تدعم تطور مؤسستك
         </h3>
@@ -340,7 +340,7 @@ function ServiceMenu({
         <Link
           href="/services"
           onClick={closeMenu}
-          className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-navy transition-colors hover:text-turquoise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-navy transition-colors hover:text-turquoise-contrast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
         >
           استكشف جميع الخدمات
           <ArrowLeft aria-hidden="true" size={17} />
@@ -403,7 +403,7 @@ function MegaMenuContent({
               <ArrowLeft
                 aria-hidden="true"
                 size={17}
-                className="shrink-0 text-turquoise transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transition-none"
+                className="shrink-0 text-turquoise-contrast transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transition-none"
               />
             </Link>
           );
@@ -420,10 +420,10 @@ function MegaMenuContent({
             key={track.track}
             href={`/training-programs/${track.slug}`}
             onClick={closeMenu}
-            className="group flex min-h-20 items-center justify-between gap-4 rounded-xl border border-gray/10 bg-white px-4 py-4 text-lg font-bold leading-8 text-navy transition-[background-color,border-color,color,box-shadow] hover:border-navy/15 hover:bg-off-white hover:text-turquoise hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy sm:min-h-24 sm:text-xl"
+            className="group flex min-h-20 items-center justify-between gap-4 rounded-xl border border-gray/10 bg-white px-4 py-4 text-lg font-bold leading-8 text-navy transition-[background-color,border-color,color,box-shadow] hover:border-navy/15 hover:bg-off-white hover:text-turquoise-contrast hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy sm:min-h-24 sm:text-xl"
           >
             <span className="flex items-start gap-3">
-              <span className="pt-1 text-xs font-bold tracking-wider text-turquoise">
+              <span className="pt-1 text-xs font-bold tracking-wider text-turquoise-contrast">
                 {toArabicDigits(String(index + 1).padStart(2, "0"))}
               </span>
               {track.track}
@@ -437,7 +437,7 @@ function MegaMenuContent({
         ))}
       </div>
       <aside className="rounded-2xl border border-navy/10 border-t-2 border-t-gold bg-off-white p-6 lg:border-t lg:border-s-2 lg:border-s-gold lg:p-7">
-        <p className="text-sm font-bold text-turquoise">التطوير المهني</p>
+        <p className="text-sm font-bold text-turquoise-contrast">التطوير المهني</p>
         <h3 className="mt-3 text-xl font-bold leading-8 text-navy">
           برامج تلبي احتياجات التطوير المؤسسي
         </h3>
@@ -448,7 +448,7 @@ function MegaMenuContent({
         <Link
           href="/training-programs"
           onClick={closeMenu}
-          className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-navy transition-colors hover:text-turquoise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-navy transition-colors hover:text-turquoise-contrast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
         >
           استكشف البرامج التدريبية
           <ArrowLeft aria-hidden="true" size={17} />
@@ -498,7 +498,7 @@ function MobileMenuGroup({
         <ChevronDown
           aria-hidden="true"
           size={18}
-          className={`text-turquoise transition-transform duration-200 motion-reduce:transition-none ${
+          className={`text-turquoise-contrast transition-transform duration-200 motion-reduce:transition-none ${
             isExpanded ? "rotate-180" : ""
           }`}
         />
